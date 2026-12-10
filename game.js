@@ -195,6 +195,18 @@ class Room {
     g.anchor = item;
     g.expect = nextExpect;
     g.chain.push({ by: me.name, ...item, ok: true });
+    // Si el futbolista solo ha jugado en el club del que viene, no hay otro club posible:
+    // el club se repite solo y el siguiente tiene que decir otro futbolista de ese club (Jordi, 10-dic)
+    if (item.type === 'player' && g.prevClub) {
+      const own = this.db.players.get(item.id).clubs;
+      if (own.size === 1 && own.has(g.prevClub.id)) {
+        const club = g.prevClub;
+        g.chain.push({ by: 'Automático', type: 'club', id: club.id, name: club.name, ok: true, auto: true });
+        g.anchor = club;
+        g.expect = 'player';
+        g.prevClub = null;
+      }
+    }
     this.beginTurn(this.nextAliveAfter(me.id));
     return { ok: true };
   }

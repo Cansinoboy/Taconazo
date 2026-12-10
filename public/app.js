@@ -272,6 +272,7 @@ function renderChain(chain) {
     const isClub = c.type === 'club';
     const k = `<span class="k ${isClub ? '' : 'j'}" title="${isClub ? 'Club' : 'Futbolista'}">${isClub ? 'C' : 'J'}</span>`;
     if (!c.ok) return `<li class="bad">${k}<span class="cname">${esc(c.name)}<small>${esc(c.reason)}</small></span><span class="by">${esc(c.by.replace(/^🤖\s*/, ''))}</span></li>`;
+    if (c.auto) return `<li class="auto">${k}<span class="cname">${esc(c.name)}<small>Único club del jugador: se repite solo</small></span><span class="by">Auto</span></li>`;
     return `<li>${k}<span class="cname">${esc(c.name)}</span><span class="by">${esc(c.by.replace(/^🤖\s*/, ''))}</span></li>`;
   });
   const grew = chain.length > chainLen;
@@ -355,9 +356,9 @@ function renderEnd() {
   $('endLabel').textContent = w ? 'Último en pie' : 'Fin de la partida';
   $('winner').innerHTML = iWon ? '¡Has<br><span>ganado!</span>' : (w ? `Gana<br><span>${esc(cleanName(w))}</span>` : 'Partida<br><span>terminada</span>');
   const chain = (room.game?.chain || []);
-  const ok = chain.filter(c => c.ok).length;
+  const ok = chain.filter(c => c.ok && !c.auto).length;
   const meP = room.players.find(p => p.id === me);
-  const mine = meP ? chain.filter(c => c.ok && c.by === meP.name).length : 0;
+  const mine = meP ? chain.filter(c => c.ok && !c.auto && c.by === meP.name).length : 0;
   $('endStats').innerHTML = [[ok, 'respuestas correctas'], [mine, 'tus aciertos'], [room.players.length, 'jugadores']]
     .map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
   $('endInfo').textContent = '';

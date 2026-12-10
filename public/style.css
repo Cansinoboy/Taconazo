@@ -146,6 +146,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible, .seg input:focus-v
 .chain .by { font-size: .75rem; color: var(--muted); white-space: nowrap; }
 .chain li.bad { background: var(--bad-soft); }
 .chain li.bad .cname { color: var(--bad-text); }
+.chain li.auto { background: none; border: 1px dashed var(--line); }
+.chain li.auto .cname small { color: var(--muted); }
 .chain li.reset { background: none; padding: 2px 0; justify-content: center; color: var(--faint); font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; border-top: 1px dashed var(--line); border-radius: 0; }
 .chain li.none { background: none; color: var(--faint); font-size: .85rem; justify-content: center; }
 

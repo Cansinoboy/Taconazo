@@ -50,4 +50,4 @@ Estado: ✅ corregido · ⏳ pendiente · 💬 a decidir con Jordi
 
 ## Ronda 3: vista móvil (10-dic)
 13. ✅ Con el teclado abierto en el móvil, la caja de respuesta y las sugerencias quedaban tapadas (solo se veía el temporizador). Ahora, cuando el teclado encoge la pantalla, la partida pasa a un modo compacto: temporizador pequeño al lado de la pregunta, sugerencias y caja justo debajo. Probado en 320, 390 y 412 px de ancho; sin desbordes horizontales en ninguna pantalla.
-14. ✅ (Jordi) Si el futbolista solo ha jugado en un club, el siguiente no podía decir nada (tenía que ser "otro club") y quedaba eliminado sin remedio. Ahora, en ese caso, se puede repetir el mismo club. Si tiene más clubes, sigue haciendo falta otro. Test: test/oneclub-check.js.
+14. ✅ (Jordi) Si el futbolista solo ha jugado en el club del que viene (ej.: Real Madrid > Asensio... si solo hubiera jugado en el Madrid), el siguiente no tenía ningún club posible. Ahora el club se pone solo en la cadena ("Auto") y al siguiente le toca decir otro futbolista de ese club. Test: test/oneclub-check.js.
