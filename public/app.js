@@ -6,6 +6,39 @@ let tick = null;
 
 const nameInput = $('name');
 nameInput.value = localStorage.getItem('fr-name') || '';
+
+// Avatares dibujados (los símbolos #av-* están en index.html). El servidor solo guarda el id.
+const AVATARS = [
+  ['balon', 'Balón', '#D4FF3A'], ['bota', 'Bota', '#7FD6FF'], ['guantes', 'Guantes', '#FFB37A'], ['silbato', 'Silbato', '#C9A7FF'],
+  ['trofeo', 'Trofeo', '#FFE07A'], ['corona', 'Corona', '#FF9EC7'], ['estrella', 'Estrella', '#9EF0D2'], ['rayo', 'Rayo', '#FFE07A'],
+  ['fuego', 'Fuego', '#FFA3A3'], ['escudo', 'Escudo', '#A7C4FF'], ['camiseta', 'Camiseta', '#B8F5A0'], ['porteria', 'Portería', '#7FD6FF'],
+  ['tarjetas', 'Tarjetas', '#FFB37A'], ['banderin', 'Banderín', '#D4FF3A'], ['medalla', 'Medalla', '#C9A7FF'], ['cohete', 'Cohete', '#9EF0D2'],
+].map(([id, name, c]) => ({ id, name, c }));
+const AV_BY_ID = Object.fromEntries(AVATARS.map(a => [a.id, a]));
+let myAvatar = localStorage.getItem('fr-avatar');
+if (!AV_BY_ID[myAvatar]) { myAvatar = AVATARS[Math.floor(Math.random() * AVATARS.length)].id; localStorage.setItem('fr-avatar', myAvatar); }
+function avSvg(id) { return `<svg aria-hidden="true"><use href="#av-${id}"/></svg>`; }
+function renderAvatarPicker() {
+  const a = AV_BY_ID[myAvatar];
+  $('avatarBtn').innerHTML = `<span class="av" style="--c:${a.c}">${avSvg(a.id)}</span>`;
+  $('avatarBtn').title = 'Avatar: ' + a.name;
+  $('avatarPick').innerHTML = AVATARS.map(x =>
+    `<button type="button" role="radio" aria-checked="${x.id === myAvatar}" aria-label="${x.name}" title="${x.name}" data-av="${x.id}" class="${x.id === myAvatar ? 'on' : ''}"><span class="av" style="--c:${x.c}">${avSvg(x.id)}</span></button>`).join('');
+}
+function toggleAvatarPicker(open) {
+  const box = $('avatarPick');
+  const on = open ?? box.classList.contains('hidden');
+  box.classList.toggle('hidden', !on);
+  $('avatarBtn').setAttribute('aria-expanded', String(on));
+}
+$('avatarBtn').onclick = () => toggleAvatarPicker();
+$('avatarPick').onclick = e => {
+  const b = e.target.closest('[data-av]'); if (!b) return;
+  myAvatar = b.dataset.av; localStorage.setItem('fr-avatar', myAvatar);
+  renderAvatarPicker(); toggleAvatarPicker(false);
+  const btn = $('avatarBtn'); btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump');
+};
+renderAvatarPicker();
 const params = new URLSearchParams(location.search);
 if (params.get('sala')) $('code').value = params.get('sala').toUpperCase();
 
@@ -31,6 +64,7 @@ function clearSession() { sessionStorage.removeItem(SESSION_KEY); }
 function onJoined(res) {
   if (res.error) return toast(res.error);
   me = res.you;
+  seenPlayers = new Set();
   if (res.token) saveSession(res.code, res.token);
   if (!res.practice) history.replaceState(null, '', '?sala=' + res.code);
   render();
@@ -49,15 +83,15 @@ socket.on('connect', () => {
 $('createBtn').onclick = () => {
   const name = getName(); if (!name) return;
   const isPublic = document.querySelector('input[name=vis]:checked').value === 'public';
-  socket.emit('create', { name, isPublic, maxPlayers: $('max').value }, onJoined);
+  socket.emit('create', { name, isPublic, maxPlayers: $('max').value, avatar: myAvatar }, onJoined);
 };
 $('practiceBtn').onclick = () => {
   const name = getName(); if (!name) return;
-  socket.emit('practice', { name, bots: $('bots').value, level: $('level').value }, onJoined);
+  socket.emit('practice', { name, bots: $('bots').value, level: $('level').value, avatar: myAvatar }, onJoined);
 };
 $('joinBtn').onclick = () => {
   const name = getName(); if (!name) return;
-  socket.emit('join', { name, code: $('code').value }, onJoined);
+  socket.emit('join', { name, code: $('code').value, avatar: myAvatar }, onJoined);
 };
 $('code').addEventListener('keydown', e => { if (e.key === 'Enter') $('joinBtn').click(); });
 $('startBtn').onclick = () => socket.emit('start', null, r => r.error && toast(r.error));
@@ -138,8 +172,8 @@ socket.on('publicRooms', list => {
     const li = document.createElement('li');
     const b = document.createElement('button');
     b.className = 'room';
-    b.innerHTML = `<span class="av sq">${esc(initial(r.host))}</span><span class="who"><b>Sala de ${esc(r.host)}</b><small>${r.players}/${r.maxPlayers} jugadores</small></span><span class="go">Entrar</span>`;
-    b.onclick = () => { const name = getName(); if (name) socket.emit('join', { name, code: r.code }, onJoined); };
+    b.innerHTML = `${AV_BY_ID[r.hostAvatar] ? `<span class="av" style="--c:${AV_BY_ID[r.hostAvatar].c}">${avSvg(r.hostAvatar)}</span>` : `<span class="av sq">${esc(initial(r.host))}</span>`}<span class="who"><b>Sala de ${esc(r.host)}</b><small>${r.players}/${r.maxPlayers} jugadores</small></span><span class="go">Entrar</span>`;
+    b.onclick = () => { const name = getName(); if (name) socket.emit('join', { name, code: r.code, avatar: myAvatar }, onJoined); };
     li.appendChild(b); ul.appendChild(li);
   }
 });
@@ -148,9 +182,12 @@ socket.on('publicRooms', list => {
 let outs = [];
 socket.on('room', ({ room: r, event }) => {
   room = r;
-  if (event.type === 'start') outs = [];
+  if (event.type === 'start') { outs = []; chainLen = 0; partyDone = false; }
+  if (event.type === 'lobby') partyDone = false;
   if (event.type === 'eliminated') {
     outs.push({ name: event.name, reason: event.reason });
+    justOut = event.name; setTimeout(() => { justOut = null; }, 900);
+    pulse(document.querySelector('.stage'), 'flash-bad');
     toast(`${event.name} eliminado: ${event.reason}`);
   }
   if (event.type === 'turn' && r.game.turnId === me) { $('feedback').textContent = ''; }
@@ -169,7 +206,15 @@ function colorFor(id) {
 }
 function cleanName(p) { return String(p.name || '').replace(/^🤖\s*/, ''); }
 function initial(name) { const m = String(name || '').match(/[\p{L}\p{N}]/u); return m ? m[0] : '?'; }
-function avatar(p, extra = '') { return `<span class="av ${extra}" style="--c:${colorFor(p.id)}">${esc(p.bot ? 'B' : initial(p.name))}</span>`; }
+function avatar(p, extra = '') {
+  if (p.bot) return `<span class="av bot ${extra}">${avSvg('bot')}</span>`;
+  const a = AV_BY_ID[p.avatar];
+  if (a) return `<span class="av ${extra}" style="--c:${a.c}">${avSvg(a.id)}</span>`;
+  return `<span class="av ${extra}" style="--c:${colorFor(p.id)}">${esc(initial(p.name))}</span>`;
+}
+// Repite una animación CSS aunque la clase ya estuviera puesta
+function pulse(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+let seenPlayers = new Set(), chainLen = 0, justOut = null, lastPrompt = '', lastTimer = '', partyDone = false;
 function off(p) { return p.connected ? '' : ' <span class="off">📵 (desconectado)</span>'; }
 
 function render() {
@@ -181,14 +226,18 @@ function render() {
 
 function renderLobby() {
   show('lobby');
-  $('lobbyCode').innerHTML = [...room.code].map(ch => `<span>${esc(ch)}</span>`).join('');
+  if ($('lobbyCode').dataset.code !== room.code) {
+    $('lobbyCode').dataset.code = room.code;
+    $('lobbyCode').innerHTML = [...room.code].map((ch, i) => `<span style="--i:${i}">${esc(ch)}</span>`).join('');
+  }
   $('lobbyCode').setAttribute('aria-label', 'Código ' + room.code);
   $('lobbyVis').textContent = room.isPublic ? 'Sala pública' : 'Sala privada';
   $('lobbyHint').textContent = room.isPublic ? 'Aparece en la lista de salas públicas. También puedes compartir el código o el enlace.' : 'Comparte el código o el enlace con tus amigos. Solo quien lo tenga puede entrar.';
   $('lobbyCount').textContent = `${room.players.length} / ${room.maxPlayers}`;
   const cards = room.players.map(p => {
     const tag = p.id === room.hostId ? 'Creador' : (p.bot ? 'Bot' : '');
-    return `<li>${avatar(p)}<span class="pname">${esc(cleanName(p))}${p.id === me ? ' (tú)' : ''}${off(p)}</span><span class="ptag">${tag}</span></li>`;
+    const isNew = !seenPlayers.has(p.id); seenPlayers.add(p.id);
+    return `<li class="${isNew ? 'pop' : ''}">${avatar(p)}<span class="pname">${esc(cleanName(p))}${p.id === me ? ' (tú)' : ''}${off(p)}</span><span class="ptag">${tag}</span></li>`;
   });
   for (let i = room.players.length; i < room.maxPlayers; i++) cards.push('<li class="free"><span class="av"></span><span class="pname">Esperando jugador…</span><span class="ptag">Libre</span></li>');
   $('lobbyPlayers').innerHTML = cards.join('');
@@ -206,7 +255,7 @@ function renderPlayers(g) {
   $('gamePlayers').innerHTML = room.players.map(p => {
     const turn = p.id === g.turnId;
     const state = turn ? 'Turno' : (p.alive ? '' : 'Fuera');
-    return `<li class="${p.alive ? '' : 'out'} ${turn ? 'turn' : ''} ${p.id === me ? 'me' : ''}" title="${p.connected ? '' : 'Desconectado'}">${avatar(p)}<span class="gname">${esc(cleanName(p))}${p.id === me ? ' (tú)' : ''}${p.connected ? '' : ' 📵'}</span><span class="gstate">${state}</span></li>`;
+    return `<li class="${p.alive ? '' : 'out'} ${turn ? 'turn' : ''} ${p.id === me ? 'me' : ''} ${p.name === justOut ? 'ko' : ''}" title="${p.connected ? '' : 'Desconectado'}">${avatar(p)}<span class="gname">${esc(cleanName(p))}${p.id === me ? ' (tú)' : ''}${p.connected ? '' : ' 📵'}</span><span class="gstate">${state}</span></li>`;
   }).join('');
 }
 
@@ -214,7 +263,7 @@ function setRing(left, total, text) {
   const frac = total ? Math.max(0, Math.min(1, left / total)) : 1;
   $('ringFg').style.strokeDashoffset = String(314.16 * (1 - frac));
   $('ring').classList.toggle('low', total > 0 && left < 3000);
-  $('timerText').textContent = text;
+  if (text !== lastTimer) { lastTimer = text; $('timerText').textContent = text; pulse($('timerText'), 'tick'); }
 }
 
 function renderChain(chain) {
@@ -225,7 +274,14 @@ function renderChain(chain) {
     if (!c.ok) return `<li class="bad">${k}<span class="cname">${esc(c.name)}<small>${esc(c.reason)}</small></span><span class="by">${esc(c.by.replace(/^🤖\s*/, ''))}</span></li>`;
     return `<li>${k}<span class="cname">${esc(c.name)}</span><span class="by">${esc(c.by.replace(/^🤖\s*/, ''))}</span></li>`;
   });
+  const grew = chain.length > chainLen;
+  const lastC = chain[chain.length - 1];
+  chainLen = chain.length;
   $('chain').innerHTML = items.length ? items.join('') : '<li class="none">Aún no se ha dicho nada.</li>';
+  if (grew && items.length) {
+    $('chain').firstElementChild.classList.add('pop');
+    if (lastC && lastC.ok) pulse(document.querySelector('.stage'), 'flash-ok');
+  }
 }
 
 function renderGame() {
@@ -257,6 +313,7 @@ function renderGame() {
   else { label = 'Di un <b>FUTBOLISTA</b> que jugó en'; big = g.anchor.name; }
   $('promptLabel').innerHTML = label;
   $('prompt').textContent = big;
+  if (big + label !== lastPrompt) { lastPrompt = big + label; pulse($('prompt'), 'enter'); }
   $('answer').placeholder = g.expect === 'club' ? 'Escribe un club…' : 'Escribe un futbolista…';
   const amAlive = room.players.find(p => p.id === me)?.alive;
   $('answerForm').classList.toggle('hidden', !myTurn);
@@ -278,6 +335,18 @@ function startTimer(deadline, total) {
   update(); tick = setInterval(update, 100);
 }
 
+function confetti(n) {
+  const box = $('confetti'); box.innerHTML = '';
+  if (!n || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#D4FF3A', '#EEF5F0', '#7FD6FF', '#FFB37A', '#FF9EC7', '#9EF0D2'];
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('i');
+    s.style.cssText = `--x:${Math.random() * 100}%;--d:${(Math.random() * 0.8).toFixed(2)}s;--t:${(1.8 + Math.random() * 1.6).toFixed(2)}s;--r:${Math.round(Math.random() * 720 - 360)}deg;--dx:${Math.round(Math.random() * 80 - 40)}px;background:${colors[i % colors.length]}`;
+    box.appendChild(s);
+  }
+  setTimeout(() => { box.innerHTML = ''; }, 4500);
+}
+
 function renderEnd() {
   clearInterval(tick);
   show('end');
@@ -292,16 +361,17 @@ function renderEnd() {
   $('endStats').innerHTML = [[ok, 'respuestas correctas'], [mine, 'tus aciertos'], [room.players.length, 'jugadores']]
     .map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
   $('endInfo').textContent = '';
+  if (!partyDone) { partyDone = true; confetti(iWon ? 80 : (w ? 24 : 0)); pulse(document.querySelector('.crown'), 'bounce'); }
   // Clasificación: ganador y luego eliminados del último al primero
   const rows = [];
-  if (w) rows.push({ name: cleanName(w) + (iWon ? ' (tú)' : ''), why: 'Ganador' });
+  if (w) rows.push({ p: w, name: cleanName(w) + (iWon ? ' (tú)' : ''), why: 'Ganador' });
   const seen = new Set(w ? [w.name] : []);
   for (const o of outs.slice().reverse()) {
     if (seen.has(o.name)) continue; seen.add(o.name);
-    rows.push({ name: o.name.replace(/^🤖\s*/, '') + (meP && o.name === meP.name ? ' (tú)' : ''), why: o.reason.charAt(0).toUpperCase() + o.reason.slice(1) });
+    rows.push({ p: room.players.find(x => x.name === o.name), name: o.name.replace(/^🤖\s*/, '') + (meP && o.name === meP.name ? ' (tú)' : ''), why: o.reason.charAt(0).toUpperCase() + o.reason.slice(1) });
   }
-  for (const p of room.players) if (!seen.has(p.name)) rows.push({ name: cleanName(p) + (p.id === me ? ' (tú)' : ''), why: '' });
-  $('ranking').innerHTML = rows.map((r, i) => `<li class="${i === 0 && w ? 'first' : ''}"><span class="pos">${i + 1}</span><span class="rname">${esc(r.name)}</span><span class="why">${esc(r.why)}</span></li>`).join('');
+  for (const p of room.players) if (!seen.has(p.name)) rows.push({ p, name: cleanName(p) + (p.id === me ? ' (tú)' : ''), why: '' });
+  $('ranking').innerHTML = rows.map((r, i) => `<li class="${i === 0 && w ? 'first' : ''}"><span class="pos">${i + 1}</span>${r.p ? avatar(r.p) : ''}<span class="rname">${esc(r.name)}</span><span class="why">${esc(r.why)}</span></li>`).join('');
   const isHost = room.hostId === me;
   $('againBtn').classList.toggle('hidden', !isHost);
   $('againBtn').textContent = room.practice ? 'Jugar otra vez' : 'Revancha';

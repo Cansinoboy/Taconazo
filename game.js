@@ -18,12 +18,13 @@ class Room {
     this.winnerId = null;
   }
 
-  addPlayer(id, name, token) {
+  addPlayer(id, name, token, avatar) {
     if (this.state !== 'lobby') return 'La partida ya ha empezado';
     if (this.players.length >= this.maxPlayers) return 'La sala está llena';
     const clean = String(name || '').trim().slice(0, 16) || 'Jugador';
     if (this.players.some(p => p.name.toLowerCase() === clean.toLowerCase())) return 'Ese nombre ya está en la sala';
-    this.players.push({ id, name: clean, alive: true, bot: false, token, connected: true });
+    const av = /^[a-z]{2,12}$/.test(String(avatar || '')) ? avatar : ''; // id de avatar dibujado (lo pinta el navegador)
+    this.players.push({ id, name: clean, avatar: av, alive: true, bot: false, token, connected: true });
     if (!this.hostId) this.hostId = id;
     this.emit({ type: 'join', name: clean });
     return null;
@@ -105,13 +106,23 @@ class Room {
     }, delay);
   }
 
+  // Club que no se puede decir ahora: el que llevó al futbolista actual, salvo que sea su único club
+  // (decisión de Jordi, 10-dic: si solo jugó en ese club, se puede repetir)
+  blockedClub() {
+    const g = this.game;
+    if (!g.prevClub || g.expect !== 'club' || !g.anchor) return null;
+    const own = this.db.players.get(g.anchor.id).clubs;
+    return [...own].some(c => c !== g.prevClub.id) ? g.prevClub.id : null;
+  }
+
   // Elige una respuesta válida entre las más conocidas, o null si no sabe ninguna
   botChoice(pool) {
     const g = this.game;
     const { players, clubs, clubPlayers } = this.db;
     let options;
     if (g.expect === 'club') {
-      options = [...players.get(g.anchor.id).clubs].filter(c => c !== g.prevClub?.id).map(c => clubs.get(c));
+      const blocked = this.blockedClub();
+      options = [...players.get(g.anchor.id).clubs].filter(c => c !== blocked).map(c => clubs.get(c));
     } else if (g.anchor) {
       options = [...clubPlayers.get(g.anchor.id)].filter(id => !g.usedPlayers.has(id)).map(id => players.get(id));
     } else {
@@ -170,7 +181,8 @@ class Room {
     if (!candidates.length) return { ok: false, retry: true, message: `No reconozco el club "${text}". Prueba con otro nombre.` };
     // Los clubes se pueden repetir en la partida, pero no el club que acaba de llevar a este futbolista
     const fits = c => this.db.playedFor(g.anchor.id, c.id);
-    const isPrev = c => g.prevClub && c.id === g.prevClub.id;
+    const blocked = this.blockedClub();
+    const isPrev = c => c.id === blocked;
     const pick = candidates.find(c => fits(c) && !isPrev(c)) || candidates.find(fits) || candidates[0];
     if (!fits(pick)) return this.fail(me, text, `${g.anchor.name} no ha jugado en ${pick.name}`);
     if (isPrev(pick)) return this.fail(me, text, `${pick.name} acaba de decirse: tenía que ser otro club de ${g.anchor.name}`);
@@ -220,7 +232,7 @@ class Room {
   hasAnswers() {
     const g = this.game;
     if (!g.anchor) return true;
-    if (g.expect === 'club') return [...this.db.players.get(g.anchor.id).clubs].some(c => c !== g.prevClub?.id);
+    if (g.expect === 'club') { const blocked = this.blockedClub(); return [...this.db.players.get(g.anchor.id).clubs].some(c => c !== blocked); }
     return [...this.db.clubPlayers.get(g.anchor.id)].some(id => !g.usedPlayers.has(id));
   }
 
@@ -258,7 +270,7 @@ class Room {
       winnerId: this.winnerId,
       turnMs: TURN_MS,
       practice: !!this.practice,
-      players: this.players.map(p => ({ id: p.id, name: p.name, alive: p.alive, bot: p.bot, connected: p.connected !== false })),
+      players: this.players.map(p => ({ id: p.id, name: p.name, avatar: p.avatar || '', alive: p.alive, bot: p.bot, connected: p.connected !== false })),
       game: g && {
         expect: g.expect,
         anchor: g.anchor,

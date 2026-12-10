@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node test/data-check.js && node test/game-sim.js && node test/practice-sim.js && node test/reconnect-sim.js"
+    "test": "node test/data-check.js && node test/game-sim.js && node test/practice-sim.js && node test/reconnect-sim.js && node test/oneclub-check.js"
   },
   "engines": { "node": ">=18" },
   "dependencies": {

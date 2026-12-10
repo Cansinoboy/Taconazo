@@ -10,7 +10,29 @@ if (db.errors.length) console.warn('Avisos en los datos:\n' + db.errors.join('\n
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
-app.use(express.static(path.join(__dirname, 'public')));
+// --- SEO ---
+// SITE_URL: dirección definitiva (p. ej. https://taconazo.app). INDEXAR=1 deja que Google la indexe.
+// Sin INDEXAR=1 (beta, local) se envía "noindex" para que Google no guarde la dirección provisional.
+const fs = require('fs');
+const INDEXAR = process.env.INDEXAR === '1';
+const indexTpl = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
+const siteUrl = req => (process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
+app.set('trust proxy', 1); // Render va detrás de un proxy: así req.protocol es https
+app.use((_req, res, next) => { if (!INDEXAR) res.set('X-Robots-Tag', 'noindex, nofollow'); next(); });
+app.get(['/', '/index.html'], (req, res) => {
+  res.type('html').set('Cache-Control', 'no-cache').send(indexTpl.replaceAll('__SITE__', siteUrl(req)));
+});
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain').send(INDEXAR
+    ? `User-agent: *\nAllow: /\nDisallow: /health\n\nSitemap: ${siteUrl(req)}/sitemap.xml\n`
+    : 'User-agent: *\nAllow: /\n'); // en beta no bloqueamos: Google tiene que poder leer el noindex
+});
+app.get('/sitemap.xml', (req, res) => {
+  const pages = ['/']; // aquí se añadirán las páginas de contenido (cómo se juega, etc.)
+  res.type('application/xml').send('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + pages.map(p => `  <url><loc>${siteUrl(req)}${p}</loc></url>`).join('\n') + '\n</urlset>\n');
+});
+app.use(express.static(path.join(__dirname, 'public'), { index: false }));
 app.get('/health', (_req, res) => res.json({ ok: true, rooms: rooms.size }));
 
 const rooms = new Map();
@@ -31,7 +53,7 @@ function broadcast(room, event) {
 function publicList() {
   return [...rooms.values()]
     .filter(r => r.isPublic && r.state === 'lobby' && r.players.length < r.maxPlayers)
-    .map(r => ({ code: r.code, players: r.players.length, maxPlayers: r.maxPlayers, host: r.player(r.hostId)?.name }));
+    .map(r => ({ code: r.code, players: r.players.length, maxPlayers: r.maxPlayers, host: r.player(r.hostId)?.name, hostAvatar: r.player(r.hostId)?.avatar || '' }));
 }
 function broadcastPublicList() { io.to('lobby-list').emit('publicRooms', publicList()); }
 
@@ -81,43 +103,43 @@ io.on('connection', socket => {
     p.dropTimer = setTimeout(() => { if (!p.connected && r.player(id)) removeNow(r, id); }, RECONNECT_MS);
   }
 
-  function enter(r, name, cb, extra = {}) {
+  function enter(r, name, cb, extra = {}, avatar = '') {
     const id = newId(), token = newToken();
     socket.join(r.code); // antes de entrar, para recibir el primer estado de la sala
-    const err = r.addPlayer(id, name, token);
+    const err = r.addPlayer(id, name, token, avatar);
     if (err) { socket.leave(r.code); return cb({ error: err }), false; }
     bind(r, id);
     cb({ code: r.code, you: id, token, ...extra });
     return true;
   }
 
-  socket.on('create', ({ name, isPublic, maxPlayers } = {}, cb = () => {}) => {
+  socket.on('create', ({ name, isPublic, maxPlayers, avatar } = {}, cb = () => {}) => {
     leave();
     const code = newCode();
     const r = new Room({ code, isPublic: !!isPublic, maxPlayers: Math.min(10, Math.max(2, Number(maxPlayers) || 6)), db, onChange: broadcast });
     rooms.set(code, r);
-    if (!enter(r, name, cb)) rooms.delete(code);
+    if (!enter(r, name, cb, {}, avatar)) rooms.delete(code);
   });
 
   // Modo práctica: sala privada con bots que empieza al momento
-  socket.on('practice', ({ name, bots, level } = {}, cb = () => {}) => {
+  socket.on('practice', ({ name, bots, level, avatar } = {}, cb = () => {}) => {
     leave();
     const code = newCode();
     const count = Math.min(5, Math.max(1, Number(bots) || 3));
     const r = new Room({ code, isPublic: false, maxPlayers: count + 1, db, onChange: broadcast });
     r.practice = true;
     rooms.set(code, r);
-    if (!enter(r, name, cb, { practice: true })) return rooms.delete(code);
+    if (!enter(r, name, cb, { practice: true }, avatar)) return rooms.delete(code);
     for (let i = 0; i < count; i++) r.addBot(level);
     r.start(myId);
   });
 
-  socket.on('join', ({ name, code } = {}, cb = () => {}) => {
+  socket.on('join', ({ name, code, avatar } = {}, cb = () => {}) => {
     const r = rooms.get(String(code || '').trim().toUpperCase());
     if (!r) return cb({ error: 'No existe ninguna sala con ese código' });
     if (room === r) return cb({ code: r.code, you: myId });
     leave();
-    enter(r, name, cb);
+    enter(r, name, cb, {}, avatar);
   });
 
   // Volver a la misma sala tras recargar o reconectar
