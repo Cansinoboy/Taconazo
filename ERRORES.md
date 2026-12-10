@@ -1,0 +1,49 @@
+# Registro de errores y mejoras
+
+Errores encontrados jugando partidas de prueba (bots, simulaciones y navegador en móvil y PC).
+Estado: ✅ corregido · ⏳ pendiente · 💬 a decidir con Jordi
+
+## Ronda 1 (10-dic-2026)
+
+| # | Qué pasaba | Estado |
+|---|-----------|--------|
+| 1 | Al recargar la página o perder la conexión (por ejemplo, al bloquear el móvil) te eliminaban al instante y desaparecías de la lista. | ✅ Ahora tienes 30 s para volver a tu sitio; se marca 📵 mientras tanto. Si te toca y no vuelves, el tiempo te elimina como siempre. |
+| 2 | La partida empezaba de golpe: el primer jugador perdía parte de sus 10 s. | ✅ Cuenta atrás de 3 s que dice quién empieza. |
+| 3 | En el móvil, el autocorrector podía cambiar los nombres al escribir (por ejemplo, "Pedri" por "Pedrito"). | ✅ Desactivado autocorrector, mayúsculas automáticas y corrector en los campos. |
+| 4 | Clubes que no se reconocían por su nombre corto: Brighton, Sassuolo, Zenit, Shakhtar, Brujas, Getafe… | ✅ Alias automáticos con las palabras únicas de cada nombre y alias en español para clubes grandes. |
+| 5 | "Real" se interpretaba como un club desconocido ("Real SC") o como la Real Sociedad. | ✅ "Real" ahora acepta el Real Madrid (y si vale otro "Real", también). |
+| 6 | Apodos que no funcionaban: "Kun" (Agüero), "Leo" (salía un tal Léo), "Lamine" (salía otro jugador). | ✅ Añadidos. |
+| 7 | Faltaban leyendas: Puskás, Eusébio, Platini, Beckenbauer, Zubizarreta, Butragueño, Míchel, Gento, Kempes, Zico… | ✅ Añadidas con sus clubes. |
+| 8 | El orden de turnos no era aleatorio de verdad (favorecía a los primeros en entrar). | ✅ Barajado correcto. |
+| 9 | Faltaba el icono de la pestaña (error 404 en la consola). | ✅ Icono ⚽. |
+| 10 | El creador de la sala a veces no veía el botón "Empezar" hasta que entraba otro jugador. | ✅ Corregido. |
+
+## Comprobado y sin errores
+- 30 partidas de bots (≈600 respuestas): nunca dos futbolistas o dos clubes seguidos, ninguna relación falsa, ninguna repetición, siempre hay ganador.
+- Nombres duplicados en la sala, sala llena, solo el creador empieza, respuesta fuera de turno.
+
+## Pendiente / a decidir
+| # | Tema | Estado |
+|---|------|--------|
+| A | Tras una eliminación la cadena sigue desde la última respuesta (decisión de Jordi). Solo se reinicia si ya no queda ninguna respuesta posible. | ✅ |
+| B | Solo los futbolistas no se pueden repetir; los clubes sí (decisión de Jordi). Como dice el ejemplo de las reglas ("otro club"), no vale repetir el club del que viene el futbolista. | ✅ |
+| C | Un nombre no reconocido no elimina: puedes reintentar en tus 10 s (decisión de Jordi). | ✅ |
+| D | Los bots a veces dicen futbolistas muy desconocidos de clubes pequeños. | ⏳ |
+| E | Avisos de seguridad de npm en 3 librerías. Revisar antes de publicar. | ⏳ |
+| F | Datos (informe legal, aprobado por Jordi): la "fama" ya no usa las valoraciones de mercado de Transfermarkt, solo el número de partidos. | ✅ |
+| G | Antes de poner anuncios: sustituir los datos de Transfermarkt por Wikidata (CC0) + lista curada y dejar de citar Transfermarkt como fuente. Wikidata está bloqueado en mi entorno: habrá que descargarlo desde el PC de Jordi. | ⏳ |
+| H | Posible cambio de nombre del juego (choca con una marca). No tocar nombres hasta que se elija uno. | ⏳ |
+
+## Ronda 2 (10-dic-2026)
+| # | Qué pasaba | Estado |
+|---|-----------|--------|
+| 11 | Faltaban el Santos y el Real Madrid en Robinho. | ✅ |
+| 12 | Las reglas de la pantalla de inicio no explicaban las nuevas reglas A, B y C. | ✅ |
+
+## Mejoras
+| # | Qué | Estado |
+|---|-----|--------|
+| M1 | Sugerencias de nombres mientras escribes (idea de Jordi). Desde 2 letras salen 4 nombres encima de la respuesta; al tocar uno se envía. No dan pistas: salen todos los que coinciden, valgan o no para la cadena. | ✅ |
+
+## Notas
+- La prueba automática de reconexión fallaba en Windows porque esperaba solo 0,2 s a que se notara la desconexión. Era la prueba, no el juego: ahora espera lo necesario.

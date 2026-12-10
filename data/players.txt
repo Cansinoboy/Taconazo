@@ -1,0 +1,353 @@
+# Nombre visible|alias;alias|club,club,...
+# Criterio: al menos un partido oficial con el primer equipo (versión inicial curada a mano, revisar).
+Lionel Messi|messi;leo messi;leo;la pulga|barcelona,psg,intermiami
+Cristiano Ronaldo|cristiano;cr7|sporting,manutd,realmadrid,juventus,alnassr
+Neymar|neymar jr|santos,barcelona,psg,alhilal
+Luis Suárez|suarez;luis suarez|nacional,groningen,ajax,liverpool,barcelona,atletico,gremio,intermiami
+Andrés Iniesta|iniesta|barcelona,vissel
+Xavi Hernández|xavi|barcelona,alsadd
+Sergio Busquets|busquets|barcelona,intermiami
+Gerard Piqué|pique|manutd,zaragoza,barcelona
+Carles Puyol|puyol|barcelona
+Jordi Alba|alba|valencia,barcelona,intermiami
+Samuel Eto'o|etoo|realmadrid,mallorca,barcelona,inter,chelsea,everton,sampdoria
+Thierry Henry|henry|monaco,juventus,arsenal,barcelona,nyredbulls
+Ronaldinho|dinho|gremio,psg,barcelona,milan,flamengo,atleticomg,fluminense
+Ronaldo Nazário|ronaldo;r9;el fenomeno|cruzeiro,psv,barcelona,inter,realmadrid,milan,corinthians
+Zinedine Zidane|zidane;zizou|bordeaux,juventus,realmadrid
+Luís Figo|figo|sporting,barcelona,realmadrid,inter
+David Beckham|beckham|manutd,realmadrid,lagalaxy,milan,psg
+Raúl González|raul|realmadrid,schalke,alsadd
+Iker Casillas|casillas|realmadrid,porto
+Sergio Ramos|ramos|sevilla,realmadrid,psg,monterrey
+Fernando Torres|torres;el niño|atletico,liverpool,chelsea,milan
+David Villa|villa;el guaje|sportinggijon,zaragoza,valencia,barcelona,atletico,nycfc,vissel
+Xabi Alonso|xabi|realsociedad,eibar,liverpool,realmadrid,bayern
+Cesc Fàbregas|cesc;fabregas|arsenal,barcelona,chelsea,monaco,como
+Antoine Griezmann|griezmann|realsociedad,atletico,barcelona
+Karim Benzema|benzema|lyon,realmadrid,alittihad
+Luka Modrić|modric|dinamozagreb,tottenham,realmadrid,milan
+Toni Kroos|kroos|bayern,leverkusen,realmadrid
+Gareth Bale|bale|southampton,tottenham,realmadrid,lafc
+Kylian Mbappé|mbappe|monaco,psg,realmadrid
+Erling Haaland|haaland|salzburg,dortmund,mancity
+Robert Lewandowski|lewandowski;lewy|dortmund,bayern,barcelona
+Mohamed Salah|salah|basel,chelsea,fiorentina,roma,liverpool
+Kevin De Bruyne|de bruyne;kdb|genk,chelsea,werder,wolfsburg,mancity,napoli
+Zlatan Ibrahimović|ibrahimovic;zlatan;ibra|ajax,juventus,inter,barcelona,milan,psg,manutd,lagalaxy
+Wayne Rooney|rooney|everton,manutd,derby
+Steven Gerrard|gerrard|liverpool,lagalaxy
+Frank Lampard|lampard|westham,swansea,chelsea,mancity,nycfc
+John Terry|terry|chelsea,forest,astonvilla
+Didier Drogba|drogba|marseille,chelsea,galatasaray
+Paul Pogba|pogba|manutd,juventus,monaco
+Andrea Pirlo|pirlo|brescia,inter,milan,juventus,nycfc
+Gianluigi Buffon|buffon|parma,juventus,psg
+Francesco Totti|totti|roma
+Alessandro Del Piero|del piero|juventus
+Paolo Maldini|maldini|milan
+Kaká|kaka|saopaulo,milan,realmadrid
+Andriy Shevchenko|shevchenko|dynamokyiv,milan,chelsea
+Arjen Robben|robben|groningen,psv,chelsea,realmadrid,bayern
+Wesley Sneijder|sneijder|ajax,realmadrid,inter,galatasaray,nice
+Robin van Persie|van persie|feyenoord,arsenal,manutd,fenerbahce
+Diego Maradona|maradona|argentinos,boca,barcelona,napoli,sevilla,newells
+Gabriel Batistuta|batistuta|newells,river,boca,fiorentina,roma,inter
+Juan Román Riquelme|riquelme|boca,barcelona,villarreal,argentinos
+Carlos Tévez|tevez|boca,corinthians,westham,manutd,mancity,juventus
+Sergio Agüero|aguero;kun aguero;kun|independiente,atletico,mancity,barcelona
+Ángel Di María|di maria;fideo|benfica,realmadrid,manutd,psg,juventus
+Gonzalo Higuaín|higuain|river,realmadrid,napoli,juventus,milan,chelsea,intermiami
+Diego Forlán|forlan|independiente,manutd,villarreal,atletico,inter,internacional,penarol
+Diego Simeone|simeone;cholo simeone|velez,sevilla,atletico,inter,lazio,racing
+Javier Zanetti|zanetti|banfield,inter
+Edinson Cavani|cavani|palermo,napoli,psg,manutd,valencia,boca
+Ivan Rakitić|rakitic|basel,schalke,sevilla,barcelona
+Dani Alves|alves|sevilla,barcelona,juventus,psg,saopaulo,pumas
+Marcelo|marcelo vieira|fluminense,realmadrid,olympiacos
+Casemiro|casemiro|saopaulo,realmadrid,porto,manutd
+Vinícius Júnior|vinicius;vini;vini jr|flamengo,realmadrid
+Rodrygo|rodrygo goes|santos,realmadrid
+Jude Bellingham|bellingham|birmingham,dortmund,realmadrid
+Harry Kane|kane|tottenham,millwall,norwich,leicester,bayern
+Son Heung-min|son|hamburgo,leverkusen,tottenham,lafc
+Pedri|pedri gonzalez|lasPalmas,barcelona
+Gavi|pablo gavi|barcelona
+Lamine Yamal|yamal;lamine|barcelona
+Rodri|rodrigo hernandez|villarreal,atletico,mancity
+David Silva|david silva|valencia,eibar,celta,mancity,realsociedad
+Thiago Alcántara|thiago;thiago alcantara|barcelona,bayern,liverpool
+Juan Mata|mata|valencia,chelsea,manutd,galatasaray,vissel
+Santi Cazorla|cazorla|villarreal,recreativo,malaga,arsenal,alsadd,oviedo
+Fernando Hierro|hierro|valladolid,realmadrid,bolton
+Joaquín Sánchez|joaquin|betis,valencia,malaga,fiorentina
+Jesús Navas|jesus navas|sevilla,mancity
+Keylor Navas|keylor|albacete,levante,realmadrid,psg,forest,newells
+Jan Oblak|oblak|benfica,atletico
+Diego Costa|diego costa|celta,albacete,valladolid,atletico,rayo,chelsea,atleticomg,wolves,botafogo,gremio
+Koke|koke resurreccion|atletico
+Aritz Aduriz|aduriz|athletic,valladolid,mallorca,valencia
+Iker Muniain|muniain|athletic,sanlorenzo
+Mikel Oyarzabal|oyarzabal|realsociedad
+Iago Aspas|aspas|celta,liverpool,sevilla
+Hugo Sánchez|hugo sanchez|pumas,atletico,realmadrid,america,rayo
+Alfredo Di Stéfano|di stefano|river,realmadrid,espanyol
+Johan Cruyff|cruyff|ajax,barcelona,levante,feyenoord
+Pelé|pele|santos
+Romário|romario|vasco,psv,barcelona,flamengo,valencia,fluminense
+Rivaldo|rivaldo|corinthians,palmeiras,deportivo,barcelona,milan,cruzeiro,olympiacos,saopaulo
+Roberto Carlos|roberto carlos|palmeiras,inter,realmadrid,fenerbahce,corinthians
+Clarence Seedorf|seedorf|ajax,sampdoria,realmadrid,inter,milan,botafogo
+Edgar Davids|davids|ajax,milan,juventus,barcelona,inter,tottenham
+Patrick Kluivert|kluivert|ajax,milan,barcelona,newcastle,valencia,psv,lille
+Ruud van Nistelrooy|van nistelrooy|psv,manutd,realmadrid,hamburgo,malaga
+Marco van Basten|van basten|ajax,milan
+Dennis Bergkamp|bergkamp|ajax,inter,arsenal
+Michael Owen|owen|liverpool,realmadrid,newcastle,manutd,stoke
+Eden Hazard|hazard|lille,chelsea,realmadrid
+Thibaut Courtois|courtois|genk,atletico,chelsea,realmadrid
+Romelu Lukaku|lukaku|anderlecht,chelsea,westbrom,everton,manutd,inter,roma,napoli
+N'Golo Kanté|kante|leicester,chelsea,alittihad
+Virgil van Dijk|van dijk|groningen,celtic,southampton,liverpool
+Sadio Mané|mane|metz,salzburg,southampton,liverpool,bayern,alnassr
+Philippe Coutinho|coutinho|vasco,inter,espanyol,liverpool,barcelona,bayern,astonvilla
+Luis Díaz|luis diaz;lucho diaz|porto,liverpool,bayern
+Julián Álvarez|julian alvarez;arana|river,mancity,atletico
+Lautaro Martínez|lautaro|racing,inter
+Paulo Dybala|dybala|palermo,juventus,roma
+João Félix|joao felix|benfica,atletico,chelsea,barcelona,milan,alnassr
+Bernardo Silva|bernardo;bernardo silva|benfica,monaco,mancity
+Bruno Fernandes|bruno fernandes|udinese,sampdoria,sporting,manutd
+Rafael Leão|leao;rafael leao|sporting,lille,milan
+Victor Osimhen|osimhen|wolfsburg,lille,napoli,galatasaray
+Khvicha Kvaratskhelia|kvaratskhelia;kvara|napoli,psg
+Ousmane Dembélé|dembele|rennes,dortmund,barcelona,psg
+Achraf Hakimi|hakimi|realmadrid,dortmund,inter,psg
+Raphinha|raphinha|sporting,rennes,leeds,barcelona
+Frenkie de Jong|de jong;frenkie|ajax,barcelona
+Matthijs de Ligt|de ligt|ajax,juventus,bayern,manutd
+Joshua Kimmich|kimmich|leipzig,bayern
+Thomas Müller|muller;thomas muller|bayern
+Manuel Neuer|neuer|schalke,bayern
+Mats Hummels|hummels|bayern,dortmund,roma
+Bastian Schweinsteiger|schweinsteiger|bayern,manutd
+Philipp Lahm|lahm|bayern,stuttgart
+Miroslav Klose|klose|kaiserslautern,werder,bayern,lazio
+Michael Ballack|ballack|kaiserslautern,leverkusen,bayern,chelsea
+Oliver Kahn|kahn|bayern
+Petr Čech|cech|rennes,chelsea,arsenal
+Gianluigi Donnarumma|donnarumma|milan,psg,mancity
+Fabio Cannavaro|cannavaro|napoli,parma,inter,juventus,realmadrid
+Alessandro Nesta|nesta|lazio,milan
+Christian Vieri|vieri;bobo vieri|torino,atalanta,juventus,atletico,lazio,inter,milan,monaco,sampdoria,fiorentina
+Filippo Inzaghi|pippo inzaghi;filippo inzaghi|piacenza,parma,atalanta,juventus,milan
+Ciro Immobile|immobile|torino,genoa,dortmund,sevilla,lazio,besiktas
+Mario Balotelli|balotelli|inter,mancity,milan,liverpool,nice,marseille,brescia,genoa
+Radamel Falcao|falcao|river,porto,atletico,monaco,manutd,chelsea,galatasaray,rayo
+James Rodríguez|james;james rodriguez|banfield,porto,monaco,realmadrid,bayern,everton,olympiacos,saopaulo,rayo,leon
+Alexis Sánchez|alexis;alexis sanchez|colocolo,river,udinese,barcelona,arsenal,manutd,inter,marseille
+Arturo Vidal|vidal;arturo vidal|colocolo,leverkusen,juventus,bayern,barcelona,inter,flamengo
+Thiago Silva|thiago silva|fluminense,milan,psg,chelsea
+Alisson Becker|alisson|internacional,roma,liverpool
+Roberto Firmino|firmino|hoffenheim,liverpool,alahli
+Gabriel Jesus|gabriel jesus|palmeiras,mancity,arsenal
+Riyad Mahrez|mahrez|leicester,mancity,alahli
+İlkay Gündoğan|gundogan|dortmund,mancity,barcelona,galatasaray
+Jamie Vardy|vardy|leicester
+Cole Palmer|palmer|mancity,chelsea
+Bukayo Saka|saka|arsenal
+Phil Foden|foden|mancity
+Declan Rice|rice|westham,arsenal
+Marcus Rashford|rashford|manutd,astonvilla,barcelona
+Jack Grealish|grealish|astonvilla,mancity,everton
+Raheem Sterling|sterling|liverpool,mancity,chelsea,arsenal
+Mesut Özil|ozil|schalke,werder,realmadrid,arsenal,fenerbahce
+Franck Ribéry|ribery|metz,galatasaray,marseille,bayern,fiorentina
+Patrice Evra|evra|nice,monaco,manutd,juventus,marseille,westham
+Claude Makélélé|makelele|nantes,marseille,celta,realmadrid,chelsea,psg
+Lilian Thuram|lilian thuram|monaco,parma,juventus,barcelona
+Fernando Morientes|morientes|albacete,zaragoza,realmadrid,monaco,liverpool,valencia,marseille
+Guti|jose maria gutierrez|realmadrid,besiktas
+Iván Zamorano|zamorano|sevilla,realmadrid,inter,america,colocolo
+Davor Šuker|suker|dinamozagreb,sevilla,realmadrid,arsenal,westham
+Hristo Stoichkov|stoichkov|barcelona,parma,alnassr
+Gheorghe Hagi|hagi|realmadrid,brescia,barcelona,galatasaray
+Michael Laudrup|michael laudrup|lazio,juventus,barcelona,realmadrid,vissel,ajax
+Luis Enrique|luis enrique|sportinggijon,realmadrid,barcelona
+Pep Guardiola|guardiola|barcelona,brescia,roma
+Marc-André ter Stegen|ter stegen|gladbach,barcelona
+Álvaro Morata|morata|realmadrid,juventus,chelsea,atletico,milan,galatasaray,como
+Dani Carvajal|carvajal|leverkusen,realmadrid
+Isco|isco alarcon|valencia,malaga,realmadrid,sevilla,betis
+Marco Asensio|asensio|mallorca,espanyol,realmadrid,psg,astonvilla,fenerbahce
+Dani Olmo|olmo|dinamozagreb,leipzig,barcelona
+Nico Williams|nico williams|athletic
+Iñaki Williams|inaki williams|athletic
+Mikel Merino|merino|osasuna,dortmund,newcastle,realsociedad,arsenal
+Martin Ødegaard|odegaard|realmadrid,realsociedad,arsenal
+Federico Valverde|valverde;fede valverde|penarol,realmadrid
+Aurélien Tchouaméni|tchouameni|bordeaux,monaco,realmadrid
+Eduardo Camavinga|camavinga|rennes,realmadrid
+Dušan Vlahović|vlahovic|fiorentina,juventus
+Ángel Correa|angel correa|sanlorenzo,atletico,tigres
+Yannick Carrasco|carrasco|monaco,atletico
+Saúl Ñíguez|saul;saul niguez|rayo,atletico,chelsea,sevilla,flamengo
+Javier Hernández|chicharito|chivas,manutd,realmadrid,leverkusen,westham,sevilla,lagalaxy
+Rafael Márquez|rafa marquez|atlas,monaco,barcelona,nyredbulls,leon
+Andrés Guardado|guardado|atlas,deportivo,valencia,leverkusen,psv,betis,leon
+Carlos Vela|vela|arsenal,osasuna,westbrom,realsociedad,lafc
+Diego Godín|godin|nacional,villarreal,atletico,inter,velez,atleticomg
+# --- Estrellas de los 90 y 2000 ---
+Alan Shearer|shearer|southampton,blackburn,newcastle
+Ryan Giggs|giggs|manutd
+Paul Scholes|scholes|manutd
+Roy Keane|roy keane|forest,manutd,celtic
+Gary Neville|gary neville|manutd
+Eric Cantona|cantona|auxerre,marseille,bordeaux,montpellier,nimes,leeds,manutd
+Peter Schmeichel|schmeichel|brondby,manutd,sporting,astonvilla,mancity
+Teddy Sheringham|sheringham|millwall,forest,tottenham,manutd,portsmouth,westham
+Andy Cole|andy cole|arsenal,bristolcity,newcastle,manutd,blackburn,fulham,mancity,portsmouth,sunderland
+Dwight Yorke|yorke|astonvilla,manutd,blackburn,birmingham,sunderland
+Ole Gunnar Solskjær|solskjaer|molde,manutd
+Jaap Stam|stam|psv,manutd,lazio,milan,ajax
+Rio Ferdinand|rio ferdinand|westham,leeds,manutd,qpr
+Patrick Vieira|vieira|cannes,milan,arsenal,juventus,inter,mancity
+Robert Pirès|pires|metz,marseille,arsenal,villarreal,astonvilla
+Freddie Ljungberg|ljungberg|halmstad,arsenal,westham
+Sol Campbell|sol campbell|tottenham,arsenal,portsmouth,newcastle,nottscounty
+Ashley Cole|ashley cole|arsenal,chelsea,roma,lagalaxy,derby
+Tony Adams|tony adams|arsenal
+David Seaman|seaman|peterborough,birmingham,qpr,arsenal,mancity
+Ian Wright|ian wright|crystalpalace,arsenal,westham,forest,celtic,burnley
+Nicolas Anelka|anelka|psg,arsenal,realmadrid,liverpool,mancity,fenerbahce,bolton,chelsea,juventus,westbrom
+Emmanuel Petit|petit|monaco,arsenal,barcelona,chelsea
+Marc Overmars|overmars|ajax,arsenal,barcelona
+Gianfranco Zola|zola|napoli,parma,chelsea,cagliari
+Jimmy Floyd Hasselbaink|hasselbaink|boavista,leeds,atletico,chelsea,middlesbrough,charlton,cardiff
+Robbie Fowler|fowler|liverpool,leeds,mancity
+Jamie Carragher|carragher|liverpool
+Luis García|luis garcia|barcelona,atletico,liverpool
+Steve McManaman|mcmanaman|liverpool,realmadrid,mancity
+Fernando Redondo|redondo|argentinos,tenerife,realmadrid,milan
+Juan Sebastián Verón|veron;la brujita|estudiantes,boca,sampdoria,parma,lazio,manutd,chelsea,inter
+Hernán Crespo|crespo|river,parma,lazio,inter,chelsea,milan,genoa
+Ariel Ortega|ortega;burrito ortega|river,valencia,sampdoria,parma,fenerbahce,newells
+Pablo Aimar|aimar|river,valencia,zaragoza,benfica
+Marcelo Salas|salas|uchile,river,lazio,juventus
+Roberto Ayala|ayala|river,napoli,milan,valencia,zaragoza,racing
+Walter Samuel|walter samuel|newells,boca,roma,realmadrid,inter,basel
+Javier Mascherano|mascherano|river,corinthians,westham,liverpool,barcelona
+Esteban Cambiasso|cambiasso|argentinos,independiente,river,realmadrid,inter,leicester,olympiacos
+Martín Palermo|martin palermo|estudiantes,boca,villarreal,betis,alaves
+Javier Saviola|saviola;el conejo|river,barcelona,monaco,sevilla,realmadrid,benfica,malaga,olympiacos
+Claudio López|piojo lopez;claudio lopez|racing,valencia,lazio
+Kily González|kily gonzalez|rosariocentral,boca,zaragoza,valencia,inter
+Mauricio Pochettino|pochettino|newells,espanyol,psg,bordeaux
+Franco Baresi|baresi|milan
+Roberto Baggio|baggio|vicenza,fiorentina,juventus,milan,bologna,inter,brescia
+Gianluca Vialli|vialli|cremonese,sampdoria,juventus,chelsea
+Roberto Mancini|mancini|bologna,sampdoria,lazio,leicester
+Gennaro Gattuso|gattuso|perugia,rangers,salernitana,milan
+Gianluca Zambrotta|zambrotta|bari,juventus,barcelona,milan
+Marco Materazzi|materazzi|perugia,everton,inter
+Luca Toni|toni|fiorentina,bayern,roma,genoa,juventus,verona,palermo
+Daniele De Rossi|de rossi|roma,boca
+Antonio Di Natale|di natale|empoli,udinese
+Hidetoshi Nakata|nakata|perugia,roma,parma,bologna,fiorentina,bolton
+George Weah|weah|monaco,psg,milan,chelsea,mancity,marseille
+Jari Litmanen|litmanen|ajax,barcelona,liverpool
+Frank de Boer|frank de boer|ajax,barcelona,galatasaray,rangers
+Ronald Koeman|koeman|groningen,ajax,psv,barcelona,feyenoord
+Phillip Cocu|cocu|az,vitesse,psv,barcelona
+Edwin van der Sar|van der sar|ajax,juventus,fulham,manutd
+Ruud Gullit|gullit|feyenoord,psv,milan,sampdoria,chelsea
+Frank Rijkaard|rijkaard|ajax,sporting,zaragoza,milan
+Giovanni van Bronckhorst|van bronckhorst;gio|feyenoord,rangers,arsenal,barcelona
+Mark van Bommel|van bommel|fortunasittard,psv,barcelona,bayern,milan
+Jürgen Klinsmann|klinsmann|stuttgart,inter,monaco,tottenham,bayern,sampdoria
+Lothar Matthäus|matthaus|gladbach,bayern,inter,nyredbulls
+Oliver Bierhoff|bierhoff|udinese,milan,monaco,hamburgo,chievo
+Jens Lehmann|lehmann|schalke,milan,dortmund,arsenal,stuttgart
+Pavel Nedvěd|nedved|spartapraga,lazio,juventus
+Tomáš Rosický|rosicky|spartapraga,dortmund,arsenal
+Jan Koller|koller|anderlecht,dortmund,monaco
+Dimitar Berbatov|berbatov|cskasofia,leverkusen,tottenham,manutd,fulham,monaco
+Zvonimir Boban|boban|dinamozagreb,bari,milan,celta
+Predrag Mijatović|mijatovic|partizan,valencia,realmadrid,fiorentina,levante
+Dejan Savićević|savicevic|redstar,milan
+Siniša Mihajlović|mihajlovic|redstar,roma,sampdoria,lazio,inter
+Gheorghe Popescu|popescu|psv,tottenham,barcelona,galatasaray
+Bebeto|bebeto|flamengo,vasco,deportivo
+Denílson|denilson|saopaulo,betis,bordeaux
+Cafu|cafu|saopaulo,zaragoza,palmeiras,roma,milan
+Adriano|adriano;el emperador|flamengo,inter,fiorentina,parma,saopaulo,roma,corinthians
+Juninho Pernambucano|juninho pernambucano;juninho|vasco,lyon
+Deco|deco|porto,barcelona,chelsea,fluminense
+Ricardo Carvalho|ricardo carvalho|porto,chelsea,realmadrid,monaco
+Rui Costa|rui costa|benfica,fiorentina,milan
+Pauleta|pauleta|deportivo,bordeaux,psg
+Simão Sabrosa|simao|sporting,barcelona,benfica,atletico,besiktas,espanyol
+Ricardo Quaresma|quaresma|sporting,barcelona,porto,inter,chelsea,besiktas
+Paulo Futre|futre|sporting,porto,atletico,benfica,marseille,reggiana,westham,milan
+Míchel Salgado|michel salgado|celta,realmadrid,blackburn
+Iván Helguera|helguera|albacete,roma,espanyol,realmadrid,valencia
+Joseba Etxeberria|etxeberria|athletic
+Julen Guerrero|julen guerrero|athletic
+Gaizka Mendieta|mendieta|valencia,lazio,barcelona,middlesbrough
+Santiago Cañizares|canizares|realmadrid,celta,valencia
+Kiko Narváez|kiko|cadiz,atletico
+Rubén Baraja|baraja|atletico,valencia
+David Albelda|albelda|valencia,villarreal
+Carlos Marchena|marchena|sevilla,benfica,valencia,villarreal,deportivo
+Joan Capdevila|capdevila|espanyol,atletico,deportivo,villarreal,benfica
+Iván de la Peña|de la pena;lo pelat|barcelona,lazio,marseille,espanyol
+Juan Carlos Valerón|valeron|lasPalmas,mallorca,atletico,deportivo
+Diego Tristán|tristan|betis,mallorca,deportivo,livorno,westham
+Roy Makaay|makaay|vitesse,tenerife,deportivo,bayern,feyenoord
+Fran González|fran|deportivo
+Mauro Silva|mauro silva|deportivo
+Djalminha|djalminha|flamengo,palmeiras,deportivo
+Raúl Tamudo|tamudo|espanyol,realsociedad,rayo
+Rafael van der Vaart|van der vaart|ajax,hamburgo,realmadrid,tottenham,betis
+Christian Karembeu|karembeu|nantes,sampdoria,realmadrid,middlesbrough,olympiacos
+Didier Deschamps|deschamps|nantes,marseille,bordeaux,juventus,chelsea,valencia
+Marcel Desailly|desailly|nantes,marseille,milan,chelsea
+Laurent Blanc|blanc|montpellier,napoli,nimes,saintetienne,auxerre,barcelona,marseille,inter,manutd
+Youri Djorkaeff|djorkaeff|strasbourg,monaco,psg,inter,kaiserslautern,bolton,blackburn,nyredbulls
+David Trezeguet|trezeguet|monaco,juventus,hercules,river,newells
+Fabien Barthez|barthez|toulouse,marseille,monaco,manutd,nantes
+Bixente Lizarazu|lizarazu|bordeaux,athletic,bayern,marseille
+Sylvain Wiltord|wiltord|rennes,bordeaux,arsenal,lyon,marseille
+Ludovic Giuly|giuly|lyon,monaco,barcelona,roma,psg
+Éric Abidal|abidal|monaco,lille,lyon,barcelona,olympiacos
+William Gallas|gallas|caen,marseille,chelsea,arsenal,tottenham
+Michael Essien|essien|bastia,lyon,chelsea,realmadrid,milan,panathinaikos
+Jay-Jay Okocha|okocha|eintracht,fenerbahce,psg,bolton,hull
+Nwankwo Kanu|kanu|ajax,inter,arsenal,westbrom,portsmouth
+Yaya Touré|yaya toure|olympiacos,monaco,barcelona,mancity
+Frédéric Kanouté|kanoute|lyon,westham,tottenham,sevilla
+Luís Fabiano|luis fabiano|saopaulo,porto,sevilla
+Álvaro Recoba|recoba;chino recoba|danubio,nacional,inter,venezia,torino
+Enzo Francescoli|francescoli|river,marseille,cagliari,torino
+Paolo Montero|montero|penarol,atalanta,juventus
+Faustino Asprilla|asprilla;tino asprilla|parma,newcastle
+Park Ji-sung|park ji sung;park|psv,manutd,qpr
+Henrik Larsson|larsson|feyenoord,celtic,barcelona,manutd,helsingborg
+Brian Laudrup|brian laudrup|brondby,bayern,fiorentina,milan,rangers,chelsea,ajax
+# --- Leyendas ---
+Ferenc Puskás|puskas|honved,realmadrid
+Eusébio|eusebio|benfica,monterrey
+Andoni Zubizarreta|zubizarreta;zubi|athletic,barcelona,valencia
+Emilio Butragueño|butragueno;el buitre|realmadrid,celaya
+Míchel|michel gonzalez|realmadrid,celaya
+Francisco Gento|gento;paco gento|racingsantander,realmadrid
+Mario Kempes|kempes|rosariocentral,valencia,river,hercules
+Michel Platini|platini|nancy,saintetienne,juventus
+Franz Beckenbauer|beckenbauer;el kaiser|bayern,hamburgo
+Gerd Müller|gerd muller;torpedo muller|bayern
+Karl-Heinz Rummenigge|rummenigge|bayern,inter,servette
+Zico|zico|flamengo,udinese,kashima
+Quini|enrique castro quini|sportinggijon,barcelona
+Rafael Gordillo|gordillo|betis,realmadrid
+José Antonio Camacho|camacho|realmadrid
+Robinho|robinho|santos,realmadrid,mancity,milan,atleticomg

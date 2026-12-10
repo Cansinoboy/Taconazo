@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08130E">
+<title>Taconazo</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+<main id="app">
+
+  <!-- Inicio -->
+  <section id="home" class="screen home">
+    <div class="hero">
+      <p class="eyebrow"><svg class="ic"><use href="#i-crown"/></svg>Battle royale de fútbol</p>
+      <h1 class="logo">Taco<span>nazo</span></h1>
+      <p class="tag">Encadena futbolistas y clubes. Un fallo y estás fuera.</p>
+      <ol class="steps">
+        <li><b>1</b>Di un futbolista</li>
+        <li><b>2</b>El siguiente, un club suyo</li>
+        <li><b>3</b>Gana el último en pie</li>
+      </ol>
+      <details class="rules"><summary>¿Cómo se juega?</summary>
+        <ol>
+          <li>Se juega por turnos: <b>Futbolista → Club → Futbolista → Club…</b></li>
+          <li>El primero dice cualquier futbolista. El siguiente, un club donde haya jugado. El siguiente, otro futbolista de ese club, y así.</li>
+          <li>Tienes <b>10 segundos</b> por turno.</li>
+          <li>Quedas eliminado si fallas la relación, repites un futbolista ya dicho en la partida, dices el mismo club del que viene el futbolista o se acaba el tiempo. Los clubes sí se pueden repetir.</li>
+          <li>Si alguien queda eliminado, la cadena sigue: al siguiente le toca lo mismo.</li>
+          <li>Si escribes un nombre que el juego no conoce, puedes reintentar dentro de tus 10 segundos.</li>
+          <li>Válido si el futbolista jugó al menos un partido oficial con el primer equipo del club.</li>
+          <li>Gana el último en pie.</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="panel">
+      <div class="card stack">
+        <div class="field">
+          <label for="name" class="label">Tu nombre</label>
+          <input id="name" maxlength="16" placeholder="Ej: Jordi" autocomplete="off" autocorrect="off" spellcheck="false">
+        </div>
+        <button id="practiceBtn" class="btn-primary"><svg class="ic"><use href="#i-play"/></svg>Jugar contra bots</button>
+        <div class="opts">
+          <label>Bots <select id="bots"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+          <label>Dificultad <select id="level"><option value="facil">Fácil</option><option value="normal" selected>Normal</option><option value="dificil">Difícil</option></select></label>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <h2 class="label">Con amigos</h2>
+        <div class="opts">
+          <div class="seg" role="radiogroup" aria-label="Tipo de sala">
+            <label><input type="radio" name="vis" value="private" checked><span>Privada</span></label>
+            <label><input type="radio" name="vis" value="public"><span>Pública</span></label>
+          </div>
+          <label>Máx. <select id="max"><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>8</option><option>10</option></select></label>
+        </div>
+        <button id="createBtn" class="btn-outline"><svg class="ic accent"><use href="#i-plus"/></svg>Crear sala</button>
+        <div class="join">
+          <label for="code" class="sr">Código de sala</label>
+          <input id="code" maxlength="5" placeholder="CÓDIGO" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" class="code-input">
+          <button id="joinBtn" class="btn-dark">Unirse<svg class="ic"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+
+      <div class="section-head"><h2 class="label">Salas públicas</h2><span id="publicCount" class="live"></span></div>
+      <ul id="publicRooms" class="rooms"><li class="empty">No hay partidas públicas abiertas.</li></ul>
+    </div>
+  </section>
+
+  <!-- Sala de espera -->
+  <section id="lobby" class="screen lobby hidden">
+    <div class="topbar">
+      <button id="leaveBtn" class="btn-back"><svg class="ic"><use href="#i-back"/></svg><span>Salir</span></button>
+      <span class="brand">Taco<span>nazo</span></span>
+      <span id="lobbyVis" class="label"></span>
+    </div>
+    <div class="lobby-grid">
+      <div class="card code-card">
+        <span class="label">Código de la sala</span>
+        <div id="lobbyCode" class="code-tiles"></div>
+        <button id="copyBtn" class="btn-outline"><svg class="ic accent"><use href="#i-link"/></svg>Copiar enlace de invitación</button>
+        <p id="lobbyHint" class="muted small"></p>
+        <div class="start">
+          <button id="startBtn" class="btn-primary">Empezar partida</button>
+          <p id="waitHost" class="muted small center">Esperando a que el creador empiece…</p>
+          <p id="startHint" class="muted small center">Solo el creador puede empezar. Mínimo 2 jugadores.</p>
+        </div>
+      </div>
+      <div class="players-col">
+        <div class="section-head"><h2 class="display">Jugadores</h2><span id="lobbyCount" class="count"></span></div>
+        <ul id="lobbyPlayers" class="player-cards"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partida -->
+  <section id="game" class="screen game hidden">
+    <aside class="game-players">
+      <span class="brand only-wide">Taco<span>nazo</span></span>
+      <div class="section-head"><h2 class="label">Jugadores</h2><span id="aliveCount" class="label"></span></div>
+      <ul id="gamePlayers" class="gplayers"></ul>
+    </aside>
+    <div class="stage card">
+      <span id="whoTurn" class="pill"></span>
+      <div class="ring" id="ring">
+        <svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="50" class="ring-bg"/><circle cx="56" cy="56" r="50" class="ring-fg" id="ringFg"/></svg>
+        <span id="timerText"></span>
+      </div>
+      <div class="ask">
+        <span id="promptLabel" class="ask-label"></span>
+        <span id="prompt" class="ask-name"></span>
+      </div>
+      <div id="suggest" class="suggest hidden" role="listbox" aria-label="Sugerencias"></div>
+      <form id="answerForm" class="answer hidden">
+        <label for="answer" class="sr">Tu respuesta</label>
+        <input id="answer" placeholder="Escribe tu respuesta" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" maxlength="60">
+        <button aria-label="Enviar respuesta"><svg class="ic"><use href="#i-arrow"/></svg></button>
+      </form>
+      <p id="feedback" class="feedback"></p>
+    </div>
+    <div class="chain-col">
+      <h2 class="label">Cadena</h2>
+      <ol id="chain" class="chain"></ol>
+    </div>
+  </section>
+
+  <!-- Final -->
+  <section id="end" class="screen end hidden">
+    <div class="card winner-card">
+      <svg class="crown" aria-hidden="true"><use href="#i-crown"/></svg>
+      <span id="endLabel" class="label"></span>
+      <h1 id="winner" class="winner"></h1>
+      <div id="endStats" class="stats"></div>
+      <p id="endInfo" class="muted small center"></p>
+    </div>
+    <div class="rank-col">
+      <h2 class="display">Clasificación</h2>
+      <ol id="ranking" class="ranking"></ol>
+      <div class="end-actions">
+        <button id="againBtn" class="btn-primary">Revancha</button>
+        <p id="waitAgain" class="muted small center">Esperando a que el creador vuelva a la sala…</p>
+        <button id="exitBtn" class="btn-outline">Salir al inicio</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1170 @@
+# Generado por scripts/import-transfermarkt.js. No editar a mano.
+# tm_id|Nombre|alias
+853|F91 Dudelange|
+403|Willem II Tilburg|
+235|RKC Waalwijk|
+8841|Xäzär Länkäran|
+2698|FC Rubin Kazan|
+6251|Kuopion Palloseura|
+465|St. Mirren FC|
+1274|Stabæk Fotball|
+60|SC Freiburg|
+195|Rosenborg Ballklub|
+6646|Fatih Karagümrük|
+1090|AZ Alkmaar|
+3008|Hull City|
+3426|Esbjerg fB|
+190|FC Copenhagen|
+252|Genoa CFC|
+2778|FC Nordsjaelland|
+282|FK Sarajevo|
+7185|Panthrakikos Komotini|
+2292|Elazigspor|
+19771|Akhisarspor|
+317|FC Twente Enschede|
+200|FC Utrecht|
+1269|PEC Zwolle|
+234|Feyenoord Rotterdam|
+1435|Go Ahead Eagles|
+180|Southampton FC|
+610|Ajax Amsterdam|
+36|Fenerbahce|
+1426|VVV-Venlo|
+148|Tottenham Hotspur|
+984|West Bromwich Albion|
+162|AS Monaco|
+58|RSC Anderlecht|
+6890|Basaksehir FK|
+968|KVC Westerlo|
+20|Bursaspor|
+1123|Norwich City|
+1039|Queens Park Rangers|
+2288|Swansea City|
+11282|Alanyaspor|
+1304|Heracles Almelo|
+1184|KRC Genk|
+3508|Zulte Waregem|
+265|Panathinaikos Athlitikos Omilos|
+11907|Dacia Chisinau|
+2227|SK Tavriya Simferopol ( - 2022)|
+3811|Liepajas Metalurgs|
+4128|Amkar Perm|
+660|FC Shakhtar Donetsk|
+379|West Ham United|
+367|Rayo Vallecano|
+1091|Panthessalonikios Athlitikos Omilos Konstantinoupoliton|
+1390|Cagliari Calcio|
+2783|Metalurg Donetsk (- 2015)|
+10690|Zorya Lugansk|
+281|Manchester City|
+3205|Kayserispor|
+2477|Karpaty Lviv (-2021)|
+16247|PFK Stal Kamyanske (-2018)|
+128|AO Xanthi|
+5|AC Milan|
+232|FK Spartak Moskva|
+589|Antalyaspor|
+11126|Mordovia Saransk (-2020)|
+339|Dnipro Dnipropetrovsk (-2020)|
+10480|Shakhter Karaganda|
+683|Olympiakos|Olympiakos Syndesmos Filathlon Peiraios
+5219|AOK Kerkyra|
+1301|CS Marítimo|
+3325|GD Chaves|
+3999|PAS Lamia 1964|
+16|Borussia Dortmund|
+985|Manchester United|
+11|Arsenal FC|
+12|Roma|Associazione Sportiva Roma
+46|Inter Milan|
+2727|Oud-Heverlee Leuven|
+338|Dynamo Kyiv|
+126|Caykur Rizespor|
+6414|Metalist Kharkiv (- 2016)|
+1083|FK Rostov|
+7160|Eyüpspor|
+48332|Kolos Kovalivka|
+114|Beşiktaş Kulübü|Beşiktaş Jimnastik Kulübü
+3385|Panserraikos Serres|
+27|Bayern Munich|
+506|Juventus FC|
+26459|NK Veres Rivne|
+18105|PFK Lviv|
+48726|Rukh Lviv|
+61825|FC Minaj|
+416|Torino FC|
+8970|Frosinone Calcio|
+964|AO FK Zenit Sankt-Peterburg|
+3840|Adana Demirspor|
+6992|Chornomorets Odesa|
+1101|Idrottsföreningen Elfsborg|
+383|PSV Eindhoven|
+458|Palermo FC|
+121|FK Dinamo Moskva|
+1053|Aalborg BK|
+3834|Sokol Saratov|
+37022|Alania-D Vladikavkaz|
+2703|Spartak Vladikavkaz (-2020)|
+3725|RFK Akhmat Grozny|
+2700|Anzhi Makhachkala ( -2022)|
+368|Sevilla FC|
+4482|Volyn Lutsk|
+156|Levski Sofia|
+3714|Enisey Krasnoyarsk|
+2990|Académica Coimbra|
+3691|Tom Tomsk|
+11127|Ural Yekaterinburg|
+23611|Olimpik Donetsk|
+2740|Vorskla Poltava|
+6996|Goverla Uzhgorod (- 2016)|
+9007|Arsenal Kyiv|
+55686|TOV FK Metalist 1925 Kharkiv|
+18303|FC Oleksandriya|
+6994|Metalurg Zaporizhya (-2016)|
+897|Deportivo de La Coruña|
+1108|Deportivo Alavés|
+1531|Elche CF|
+2687|Cádiz CF|
+20923|Khimik Dzerzhinsk|
+157|KAA Gent|
+16245|FK Sevastopol (- 2014)|
+405|Aston Villa|
+1177|Silkeborg IF|
+173|Odense Boldklub|
+678|Aarhus GF|
+86|SV Werder Bremen|
+499|Vitesse Arnhem|
+279|Ferencvárosi TC|
+369|Lyngby Boldklub|
+20100|FC Vestsjaelland|
+865|FC Midtjylland|
+1063|Viborg FF|
+22110|FC Helsingör|
+5818|Hobro IK|
+6993|FK Mariupol|
+2374|Shinnik Yaroslavl|
+825|Eskisehirspor|
+16704|FK Krasnodar|
+13|Atlético de Madrid|
+449|Trabzonspor|
+16239|Desna Chernigiv|
+1025|Bologna 1909|Bologna Football Club 1909
+3302|UD Almería|
+3690|SKA Khabarovsk|
+238|Lech Poznan|
+39722|Erzurumspor FK|
+2424|Gil Vicente FC|
+7179|CD Tondela|
+63007|LNZ Cherkasy|
+4750|SC Olhanense|
+1085|Vitória Setúbal FC|
+601|KV Kortrijk|
+124|Rangers FC|
+14171|Thonon Évian Grand Genève FC|
+419|GNK Dinamo Zagreb|
+932|Футбольный клуб "Локомотив" Москва|
+1084|Málaga CF|
+605|Aris Thessalonikis|
+1467|Göztepe|
+53646|FK Polissya Zhytomyr|
+1322|FK Jablonec|
+2282|Club Brugge KV|
+667|RC Strasbourg Alsace|
+3592|Kryvbas Kryvyi Rig|
+2439|Kuban Krasnodar (-2018)|
+79|VfB Stuttgart|
+2950|FC Samtredia|
+2293|Konyaspor|
+49364|Ingulets Petrove|
+81401|SC Poltava|
+10695|Shakhter Soligorsk|
+5724|Randers FC|
+5817|Sönderjyske Fodbold|
+2414|AC Horsens|
+443|Vejle Boldklub|
+1059|Hammarby IF|
+855|EA Guingamp|
+206|Bröndby IF|
+28643|SK Beveren|
+130|Parma Calcio 1913|
+441|Apollon Smyrnis|
+40426|FC Tosno (-2018)|
+1049|Valencia CF|
+24|Eintracht Frankfurt|
+2861|KV Oostende|
+2696|PFK Krylya Sovetov Samara|
+41201|PFK Tambov (-2021)|
+276|Hellas Verona|
+2921|Delfino Pescara 1936|
+2410|PFK CSKA Moskva|
+3719|FC Khimki (-2025)|
+720|FC Porto|
+3368|Levante UD|
+244|Olympique Marseille|
+1186|Torpedo Moscow|
+931|Fulham FC|
+1533|SD Eibar|
+2672|APO Levadiakos|APO Levadiakos Football Club
+62|SK Slavia Prague|
+105|SV Darmstadt 98|
+33|FC Schalke 04|
+60551|SC Dnipro-1|
+150|Real Betis Balompié|
+5220|GS Ergotelis|
+653|Omilos Filathlon Irakliou FC|
+12438|Volga Nizhniy Novgorod (- 2016)|
+1005|US Lecce|
+2441|Athlitiki Enosi Konstantinoupoleos|
+1506|Kardemir Karabükspor|
+697|FC Slovan Liberec|
+21957|AO Platanias|
+1421|Stade Reims|
+8838|Zirka Kropyvnytskyi|
+83678|Metalist Kharkiv|
+16779|Ordabasy Shymkent|
+8031|Neftchi Baku|
+475|Sint-Truidense VV|
+940|Celta de Vigo|
+1842|FC Roskilde|
+19657|Vendsyssel FF|
+33324|Vejle Boldklub Kolding|
+1894|Hvidovre IF|
+14|Austria Vienna|
+410|Udinese Calcio|
+496|Malmö Fotbollförening|
+467|NEC Nijmegen|
+129|SG Dynamo Dresden|
+306|SC Heerenveen|
+677|Ipswich Town|
+801|Idrottsföreningen Kamraterna Göteborg|
+15|Bayer 04 Leverkusen|
+28095|FK Ufa|
+995|FC Nantes|
+415|FC Toulouse|
+641|Middlesbrough FC|
+40|FC Girondins Bordeaux|
+1244|CD Leganés|
+131|FC Barcelona|
+714|RCD Espanyol Barcelona|
+10484|Kasimpasa|
+29|Everton FC|
+289|Sunderland AFC|
+603|Cardiff City|
+800|Atalanta BC|
+1268|ADO Den Haag|
+39|1.FSV Mainz 05|
+1110|Huddersfield Town|
+1148|Brentford FC|
+371|Celtic FC|
+1075|SC Braga|
+2381|Sivasspor|
+6912|FC Vizela|
+21637|Akademia Togliatti (-2012)|
+14589|FC Orenburg|
+89|1.FC Union Berlin|
+595|SC Bastia|
+820|Gençlerbirliği Spor Kulübü|
+65|SpVgg Greuther Fürth|
+498|KSC Lokeren (- 2020)|
+2919|AC Monza|
+607|Venezia FC|
+84|Debreceni VSC|
+6028|Ironi Kiryat Shmona|
+699|Helsingborgs IF|
+681|Real Sociedad|
+167|FC Augsburg|
+1245|KAS Eupen|
+3216|Mersin Talimyurdu SK|
+10719|FC Zestafoni|
+2481|FC Sheriff Tiraspol|
+669|FK Partizan Belgrade|
+29228|Royal Excel Mouscron (-2022)|
+142|Real Zaragoza|
+409|Red Bull Salzburg|Fußballclub Red Bull Salzburg
+202|FC Groningen|
+713|BATE Borisov|
+687|Molde Fotballklubb|
+1436|SC Beira-Mar|
+68608|CF Os Belenenses|
+41|Hamburger SV|
+430|ACF Fiorentina|
+398|Lazio .|Società Sportiva Lazio S.p.A.
+418|Real Madrid|
+631|Chelsea FC|
+2578|St. Johnstone FC|
+2999|Hamilton Academical FC|
+1035|Sheffield Wednesday|
+370|Aberdeen FC|
+1241|Livingston FC|
+1191|Falkirk FC|
+524|Gaziantepspor (- 2020)|
+903|Hibernian FC|
+2760|Partick Thistle FC|
+3023|Dumbarton FC|
+2079|Veria NPS|
+798|Excelsior Rotterdam|
+141|Galatasaray|
+868|MKE Ankaragücü|
+159|Red Star Belgrade|
+1465|GD Estoril Praia|
+32017|FC Dila Gori|
+3016|Forfar Athletic FC|
+447|HNK Hajduk Split|
+6195|SSC Napoli|
+144|HNK Rijeka|
+3729|Arsenal Tula|
+1038|UC Sampdoria|
+2448|Sporting Gijón|
+1416|Amiens SC|
+448|FK Vojvodina Novi Sad|
+61|Servette FC|
+512|Stoke City|
+2503|Boavista FC|
+698|Bristol City|
+873|Crystal Palace|
+468|Sparta Rotterdam|
+540|Slovan Bratislava|
+1237|Brighton & Hove Albion|
+6676|A.G.S Asteras Tripolis|
+169|Panionios Athens|
+3060|APS Atromitos Athinon|
+28956|AEL Kalloni|
+47|Iraklis Thessaloniki|
+4603|Athlitiki Enosi Larisas|
+520|Cercle Brugge|
+204|Lierse SK (- 2018)|
+6418|Panetolikos Agrinio|
+417|OGC Nice|
+273|Stade Rennais FC|
+3057|Standard Liège|
+1411|RAEC Mons (- 2015)|
+119|Maccabi Tel Aviv|
+2784|APOEL Nicosia|
+9095|Bnei Yehuda Tel Aviv|
+318|Ruch Chorzow|
+452|BSC Young Boys|
+750|FC Sochaux-Montbéliard|
+1008|HJK Helsinki|
+987|Motherwell FC|
+208|CSKA-Sofia|
+2553|Kilmarnock FC|
+511|Dundee FC|
+336|Sporting CP|
+192|Roda JC Kerkrade|
+11107|Videoton FC|
+862|Chievo Verona|
+49702|FK Nizhny Novgorod|
+22220|FC Astana|
+362|Akademisk Boldklub|
+132|NAC Breda|
+466|Preston North End|
+10482|Kairat Almaty|
+26|FC Basel 1893|
+5546|FK Mlada Boleslav|
+71985|Akron Togliatti|
+1003|Leicester City|
+10481|Tobol Kostanay|
+762|Newcastle United|
+12321|Girona FC|
+533|TSG 1899 Hoffenheim|
+41231|FK Sochi|
+10586|Aris Limassol|
+23297|HB Köge|
+354|KV Mechelen|
+1096|Royal Antwerp FC|
+172|Royal Charleroi Sporting Club|
+10625|Qarabağ FK|
+6|Adanaspor|
+1124|Fakel Voronezh|
+24245|Ümraniyespor|
+1041|Olympique Lyon|
+41494|FC Saxan Ceadir-Lunga|
+3609|Rotor Volgograd|
+2741|FK Baltika|
+10157|FC Aktobe|
+1010|Watford FC|
+7775|Hatayspor|
+434|FC Luzern|
+1387|Siena FC|
+13017|Kremin Kremenchuk|
+2944|Ankaraspor|
+455|FC Rapid 1923|
+993|Córdoba CF|
+566|Beerschot AC|
+38|Fortuna Düsseldorf|
+152|Samsunspor|
+1071|Wigan Athletic|
+35476|AO Trachones Alimou|
+1180|Dinamo Minsk|
+8024|FC Arouca|
+1050|Villarreal CF|
+347|FC Metz|
+1283|FC Emmen|
+2722|SPAL|
+3209|Pendikspor|
+583|Paris Saint-Germain|
+1082|LOSC Lille|
+969|Montpellier HSC|
+618|AS Saint-Étienne|
+2969|Dijon FCO|
+42|Hannover 96|
+1095|ESTAC Troyes|
+1162|SM Caen|
+1420|Angers SCO|
+31|Liverpool FC|
+19789|Yeni Malatyaspor|
+16795|Granada CF|
+3524|Clermont Foot 63|
+3911|Stade Brestois 29|
+290|AJ Auxerre|
+703|Nottingham Forest|
+237|RCD Mallorca|
+1158|FC Lorient|
+2715|RFC Seraing|
+358|Charlton Athletic|
+1519|Dundee United FC|
+41274|Beerschot VA|
+5227|Atlético CP|
+2420|Vitória Guimarães SC|
+2425|Rio Ave FC|
+4814|Naval 1º de Maio|
+979|Moreirense FC|
+3336|Desportivo Aves (- 2020)|
+380|US Salernitana 1919|
+6131|Dynamo Brest|
+350|Sheffield United|
+7769|CFR Cluj|
+3345|Leixões SC|
+941|FC Viktoria Plzen|
+60949|Volou Neos Podosferikos Syllogos|
+3392|Apollon Pontou|
+2671|PAS Giannina|
+723|Almere City FC|
+43|Heart of Midlothian FC|
+4294|SC Farense|
+976|CF União Madeira (-2021)|
+2995|FC Paços de Ferreira|
+749|FC Empoli|
+472|UD Las Palmas|
+2759|Ross County FC|
+272|Allmänna Idrottsklubben|
+294|SL Benfica|
+4171|Benevento Calcio|
+6574|US Sassuolo|
+1159|AS Nancy-Lorraine|
+6894|Kayseri Erciyesspor|
+2375|Altay SK|
+543|Wolverhampton Wanderers|
+3|1.FC Köln|
+18|Borussia Mönchengladbach|
+355|Bolton Wanderers|
+3062|Athens Kallithea|
+738|Le Havre AC|
+2832|Gaziantep FK|
+621|Athletic Bilbao|
+331|CA Osasuna|
+2323|Orduspor|
+1455|FC Dordrecht|
+3948|Union Saint-Gilloise|
+366|Real Valladolid CF|
+3709|Getafe CF|
+3020|Alloa Athletic FC|
+642|De Graafschap Doetinchem|
+1027|Bradford City|
+2963|Burton Albion|
+2451|Inverness Caledonian Thistle FC|
+1078|Oldham Athletic|
+3491|Brora Rangers FC|
+3027|Cowdenbeath FC|
+989|AFC Bournemouth|
+6699|Exeter City|
+3001|Queen of the South FC|
+385|Fortuna Sittardia Combinatie|
+82|VfL Wolfsburg|
+2804|Barnet FC|
+2655|Vicenza Calcio|
+553|Ionikos Nikeas|
+197|AC Sparta Prague|
+1293|Tromsø Idrettslag|
+5358|SD Huesca|
+1210|US Livorno 1915|
+1132|Burnley FC|
+1047|Como 1907|
+6432|Volgar Astrakhan|
+4083|FC Crotone|
+31614|Ludogorets Razgrad|
+4|1.FC Nuremberg|
+19|Brescia Calcio|
+189|Boca Juniors|Club Atlético Boca Juniors
+59024|Rodina Moscow|
+7378|Portimonense SC|
+2795|Raith Rovers FC|
+826|RC Lens|
+22|Derby County|
+1423|Valenciennes FC|
+1147|AC Ajaccio|
+120|Kocaelispor|
+4795|FC Ingolstadt 04|
+7971|Hércules CF|
+44|Hertha BSC|
+1160|Nîmes Olympique|
+110302|Avs Futebol|
+429|Apollon Limassol|
+1627|Catania FC|
+10004|Paris FC|
+3558|GFC Ajaccio|
+833|Denizlispor|
+3892|FC Eindhoven|
+3522|Spezia Calcio|
+404|FC Den Bosch|
+133|SC Cambuur Leeuwarden|
+3030|Montrose FC|
+1270|Dunfermline Athletic FC|
+2457|B SAD|
+2431|CF Estrela Amadora|
+1429|Cesena FC|
+4035|CF Pachuca|
+2497|Real Oviedo|
+23826|RB Leipzig|
+22010|FK Qabala|
+10|Arminia Bielefeld|
+982|CD Nacional|
+724|FC Volendam|
+1064|Maccabi Haifa|
+1434|SC Telstar|
+1032|Reading FC|
+6692|Novara Calcio 1908|
+3037|Calcio Padova|
+1386|Reggina Calcio|
+4333|US Grosseto FC|
+4361|Varese 1910|
+3268|Casa Pia AC|
+3327|FC Penafiel|
+3349|CD Feirense|
+52|MSV Duisburg|
+23|Eintracht Braunschweig|
+107|Kickers Offenbach|
+254|SV Sandhausen|
+4102|AC Carpi|
+1031|Luton Town|
+1060|Colchester United|
+349|Barnsley FC|
+337|Birmingham City|
+399|Leeds United|
+164|Blackburn Rovers|
+44006|Bodrum FK|
+2156|AEK Larnaca|
+3329|FC Famalicão|
+20698|Balikesirspor|
+209|River Plate|Club Atlético River Plate
+829|Omonia Nicosia|
+4633|FK Novi Pazar|
+4172|Pisa Sporting Club|
+332|AS Bari|
+301|FCSB|
+1044|Djurgårdens Idrottsförening|
+293|FSV Frankfurt|
+255|Legia Warszawa|
+80|VfL Bochum|
+269|Holstein Kiel|
+2|1.FC Kaiserslautern|
+4032|SD Ponferradina|
+2300|Jagiellonia Bialystok|
+30120|Athlitiki Enosi Kifisias|
+69261|Club Internacional de Fútbol Miami|
+321|FC Sion|
+7153|Zawisza Bydgoszcz|
+2150|Al-Ain FC|
+1020|Portsmouth FC|
+614|do Flamengo|Clube de Regatas do Flamengo
+2844|IFK Norrköping|
+6603|Wydad Casablanca|
+924|Istanbulspor|
+7056|CD Mafra|
+2742|Obolon Kyiv (-2012)|
+21216|PFK Sumy (-2019)|
+12302|Naftovyk-Ukrnafta Okhtyrka|
+33179|Slavutych Cherkasy|
+16296|Krymteplytsya Molodizhne (- 2014)|
+170|Rapid Vienna|
+1114|Al-Hilal|Al-Hilal Saudi Football Club
+1194|Rotherham United|
+1017|Hapoel Tel Aviv|
+312|FC Dinamo 1948|
+1181|Blackpool FC|
+2423|CD Santa Clara|
+4602|Olympiakos Volou|
+5572|Niki Volou|
+33438|AO Episkopi Rethymnou|
+7646|AO Chania|
+2712|Nyva Ternopil|
+11177|Fleetwood Town|
+1103|Ternana Calcio|
+11596|AD Alcorcón|
+2725|CD Ourense|
+5776|FC Fredericia|
+1192|Ayr United FC|
+35|FC St. Pauli|
+10688|Sibir Novosibirsk (- 2019)|
+26854|Asteras Magoulas|
+8699|Apollon Larisas|
+2726|Paniliakos Pyrgos|
+3391|AO Kavala|
+537|S. A. F. Botafogo|
+3733|Neftekhimik Nizhnekamsk|
+16492|UD Melilla|
+127|SC Paderborn 07|
+1150|Leyton Orient|
+990|Coventry City|
+2262|Plymouth Argyle|
+11688|Giresunspor|
+2239|US Cremonese|
+2462|Fluminense|Fluminense Football Club
+1557|Würzburger Kickers|
+87883|FC Kudrivka|
+33209|FK Odessa|
+75231|Dinamo Makhachkala|
+3000|East Stirlingshire FC|
+3032|Peterhead FC|
+3028|Elgin City FC|
+6170|KÍ Klaksvík|
+2502|CD Castellón|
+163|FC Vaduz|
+122|Sportklub Puntigamer Sturm Graz|
+21586|Anagennisi Giannitson|
+21941|AS Fokikos Amfissas|
+9|PS Kalamata|
+3993|AO Trikala|
+24773|Anagennisi Epanomis|
+1876|Pierikos Katerini|
+1837|Panachaiki GE|
+33439|AS Rouvas|
+1072|Peterborough United|
+1385|Modena FC|
+2454|Doncaster Rovers|
+72|TSV 1860 Munich|
+3024|East Fife FC|
+3012|Stenhousemuir FC|
+3194|Brechin City FC|
+3054|Shrewsbury Town|
+2805|Wycombe Wanderers|
+1302|Northampton Town|
+1112|Wrexham AFC|
+35415|Eginiakos|
+1074|Tranmere Rovers|
+5587|SS Juve Stabia|
+48325|Riga FC|
+9439|Feralpisalò|
+648|CD Tenerife|
+408|Ascoli Calcio|
+17602|The Spartans FC|
+7918|AS Trencin|
+3537|Crawley Town|
+2814|Gillingham FC|
+95|KFC Uerdingen 05|
+2331|AS Avellino 1912|
+1028|Millwall FC|
+25817|CD Cova Piedade|
+4645|FK Radnicki 1923 Kragujevac|
+11000|CD Lugo|
+3237|KR Reykjavík|
+85465|Karpaty Lviv|
+6422|MFK Mykolaiv|
+5781|Skive IK|
+4057|Luch-Energia Vladivostok|
+2577|Hartlepool United|
+4114|ASG Nocerina|
+3371|Cheltenham Town|
+29109|Girnyk-Sport Gorishni Plavni|
+4414|Gefle IF|
+8042|FC Inter Turku|
+602|FK Zalgiris Vilnius|
+1002|FC Flora Tallinn|
+1043|Skonto Riga (- 2016)|
+1443|MSK Zilina|
+2531|Botev Plovdiv|
+17279|Dagdiesel Kaspijsk|
+13499|Astra Giurgiu (- 2024)|
+12052|Zvezda Ryazan|
+77|Vardar Skopje|
+790|NK Maribor|
+663|Dinamo Tbilisi|
+8715|Pandurii Targu Jiu (- 2022)|
+6429|FC Universitatea Cluj|
+5411|FC Honka|
+2817|Strømsgodset IF|
+6764|Beroe Stara Zagora|
+759|Slask Wroclaw|
+9465|Petrolul Ploiesti|
+6112|Piast Gliwice|
+12439|Volga Uljanovsk|
+5287|Chernomorets Novorossijsk|
+17399|Zenit Penza|
+12068|Vityaz Podolsk|
+8827|UD Oliveirense|
+504|Grasshopper Club Zurich|
+21507|Lokomotiv 2 Moskow|
+34148|UCAM Murcia CF|
+94|FC Erzgebirge Aue|
+260|FC Zürich|
+8933|Cove Rangers FC|
+9010|FCV Dender EH|
+19164|Paganese Calcio 1926|
+4146|Aurora Pro Patria|
+1|1.FC Saarbrücken|
+839|AC Perugia Calcio|
+4554|FC Südtirol|
+1415|SSD Città di Teramo|
+4153|L'Aquila 1927|
+4103|AC Lumezzane|
+4113|US Massese 1919|
+20519|Virtus Entella|
+21903|Bukovyna Chernivtsi|
+10468|Stal Alchevsk (-2014)|
+2036|1. Heidenheim 1846|1. Fußballclub Heidenheim 1846
+527|Lausanne-Sport|Football Club Lausanne-Sport
+709|Budapest Honvéd FC|
+2407|CF Monterrey|
+22045|US Latina Calcio|
+4718|SS Virtus Lanciano|
+4084|AS Cittadella|
+991|Milton Keynes Dons|
+12275|Kolding IF|
+12054|FC Tyumen|
+2521|FC Alverca|
+22810|FK Armavir|
+1532|Albacete Balompié|
+1109|BK Häcken|
+666|Real Jaén CF|
+171|Real Murcia CF|
+9083|Panegialios GS|
+3985|AO Acharnaikos|
+41197|AE Sparti|
+29962|Iraklis Psachnon|
+21725|Tyrnavos 2005|
+39097|Obolon Kyiv|
+1228|TOP Oss|
+9663|Excelsior '31 Rijssen|
+384|MVV Maastricht|
+500|Helmond Sport|
+5866|Brönshöj Boldklub|
+4441|Wolfsberger AC|
+1023|Palmeiras|Sociedade Esportiva Palmeiras
+3031|Queen's Park FC|
+5771|FCI Levadia|
+37276|PGS Kissamikos|
+1220|Carlisle United|
+2964|Scunthorpe United|
+988|Oxford United|
+1045|Notts County|
+3688|Accrington Stanley|
+3684|Stevenage FC|
+1218|Torquay United|
+352|Swindon Town|
+986|Cambridge United|
+3716|Newport County|
+3026|Greenock Morton FC|
+3034|Stranraer FC|
+1042|Crewe Alexandra|
+2455|Bristol Rovers|
+972|Yeovil Town|
+13225|CF Reus Deportiu|
+2793|Southend United|
+4772|NK Olimpija Ljubljana|
+109|SSV Jahn Regensburg|
+54189|RWD Molenbeek|
+84122|Epicentr Kamyanets-Podilskyi|
+9644|Raków Częstochowa|
+3021|Arbroath FC|
+2802|Airdrieonians FC|
+11411|FC Urartu Yerevan|
+10301|FC Pyunik Yerevan|
+4807|FC Shirak Gyumri|
+271|Litex Lovech|
+18506|Metalurg Skopje|
+420|RNK Split|
+3832|Fram Reykjavík|
+19958|FC Kolomna|
+12469|KF Skënderbeu|
+4641|Rabotnicki Skopje|
+3900|FK Borac Banja Luka|
+1189|St. Patrick's Athletic|
+327|NK Osijek|
+11125|Tekstilshchik Ivanovo|
+786|AEL Limassol|
+2421|SC Freamunde|
+24326|Ermis Aradippou|
+75506|Alania Vladikavkaz|
+11122|Avangard Kursk|
+3015|Annan Athletic FC|
+5648|Gimnàstic de Tarragona|
+1622|FC Viktoria Köln|
+2432|SC União Torreense|
+11495|Ajax Amateurs|
+980|APO Fostiras|
+2976|Hapoel Beer Sheva|
+1100|Sportsklubben Brann|
+2575|Clyde FC|
+11540|NSÍ Runavík|
+3884|AFC Wimbledon|
+899|Walsall FC|
+12886|Edinburgh City|
+1088|Rochdale AFC|
+1211|Port Vale FC|
+2413|Bury FC|
+13222|CD Mirandés|
+1198|Lincoln City|
+29095|Extremadura UD|
+33783|FC RFS|
+4000|Lechia Gdansk|
+3033|Stirling Albion FC|
+6248|NK Domzale|
+40812|Universitatea Craiova|
+86209|Livyi Bereg Kyiv|
+14888|US Città di Pontedera|
+3014|Albion Rovers FC|
+36972|Chaika Peschanokopskoe|
+2573|FK Zeljeznicar Sarajevo|
+27116|FK Kukësi|
+365|Spartak Trnava|
+1185|FH Hafnarfjördur|
+63993|Sabah FK|
+22832|JK Sillamäe Kalev|
+19090|FC Tskhinvali|
+6621|FK Cukaricki|
+433|FC Koper|
+253|Torpedo Kutaisi|
+7964|Torpedo-BelAZ Zhodino|
+16242|Gelios Kharkiv|
+65423|FSC Mariupol|
+29281|Skala Stryi|
+377|FC Baník Ostrava a.s.|
+6433|Zenit Izhevsk|
+4255|SS Arezzo|
+48|Karlsruher SC|
+7788|Académico Viseu FC|
+7077|FC Cartagena|
+81169|FC Chernigiv|
+5874|Brabrand IF|
+24501|Baikal Irkutsk|
+26132|UE Llagostera|
+56|Rot-Weiss Essen|
+1536|Burgos CF|
+2296|CD Numancia|
+8428|TP Mazembe|
+3706|Doxa Dramas|
+37772|AE Karaiskakis Artas|
+7|Al Ahly FC|
+9636|Seattle Sounders FC|
+828|Urawa Red Diamonds|
+1839|KA Akureyri|
+20108|Jammerbugt FC|
+4313|HB Tórshavn|
+501|Fotballklubben Bodø/Glimt|
+3776|Rovaniemen Palloseura|
+3737|Breidablik Kópavogur|
+6017|IFK Mariehamn|
+5862|ND Gorica|
+11040|FK Radnik Bijeljina|
+11194|NK Lokomotiva Zagreb|
+3793|Beitar Jerusalem|
+5228|FK Atlantas Klaipeda (-2020)|
+29831|FCV Farul Constanta|
+45457|Pafos FC|
+3326|AD Fafe|
+10140|SC Covilhã|
+16613|Sakhalin Yuzhno-Sakhalinsk|
+3732|Hellerup IK|
+5925|Avarta|
+33571|Real Farma Ovidiopol|
+12567|CD Eldense|
+187|1.FC Magdeburg|
+413|LASK|
+1176|Racing Ferrol|
+34230|Syzran-2003|
+108|SV Wehen Wiesbaden|
+3137|FK TSC Backa Topola|
+1219|Chesterfield FC|
+51828|Los Angeles|Los Angeles Football Club
+4031|Cosenza Calcio|
+6340|Braintree Town|
+2790|FC Lugano|
+6356|Mamelodi Sundowns FC|
+5621|AC Reggiana 1919|
+3455|Forest Green Rovers|
+5091|Naestved Boldklub|
+52706|AS Korinthos 2006|
+3052|Sutton United|
+8047|FK Suduva Marijampole|
+4529|DAC Dunajska Streda|
+2049|KF Tirana|
+3551|Sportclub Rheindorf Altach|
+1058|Odds BK|
+40090|FK Kauno Zalgiris|
+19780|Dunav Ruse|
+10883|Mladost Podgorica|
+49634|SKK Demnya|
+29914|Energiya Nova Kakhovka|
+24288|Arsenal-Kyivshchyna Bila Tserkva|
+53645|PFC Prykarpattya Ivano-Frankivsk|
+6808|HSK Zrinjski Mostar|
+6066|Dundalk FC|
+11135|Nosta Novotroitsk|
+49587|Zhemchuzhyna Odesa|
+22444|Dnepr Smolensk|
+11085|Real SC|
+704|Foggia Calcio|
+3697|Morecambe FC|
+43502|Chertanovo Moscow|
+40804|Tarup-Paarup IF|
+25|FC Energie Cottbus|
+81|VfL Osnabrück|
+10718|FC Andorra|
+257|FC St. Gallen 1879|
+48968|Zorkiy Krasnogorsk|
+55013|Legion-Dinamo Makhachkala|
+59524|Ararat Moskow (-2020)|
+5716|BK Fremad Amager|
+8835|Spartak Nalchik|
+3694|AFC Telford United|
+2796|Woking FC|
+2801|Berwick Rangers FC|
+2721|US Alessandria Calcio 1912|
+599|NK Varazdin|
+33141|FK Kalush|
+1195|Kidderminster Harriers|
+26957|SV Rödinghausen|
+27774|Cork City FC|
+3831|Coleraine FC|
+15276|FK Spartak Subotica|
+428|Górnik Zabrze|
+10217|Sarpsborg 08 Fotballforening|
+8036|ÍBV Vestmannaeyjar|
+2782|JFK Ventspils|
+12346|FC Progrès Niederkorn|
+710|NK Celje|
+4297|Varzim SC|
+810|Hapoel Haifa|
+708|Újpest FC|
+1167|Shkendija Tetovo|
+4106|Casertana FC|
+22294|AS Viterbese Castrense|
+8322|Rende Calcio 1968|
+1307|US Pistoiese 1921|
+1408|Piacenza Calcio 1919|
+33734|SS Monopoli 1966|
+4159|Carrarese Calcio 1908|
+4331|Trapani Calcio|
+49939|Virtus Francavilla Calcio|
+24898|AC Renate|
+51327|AC Rezzato|
+44223|AS Giana Erminio|
+21331|Pordenone Calcio|
+9023|Thisted FC|
+2311|SK Sigma Olomouc, a.s.|
+8994|EVV Echt|
+3410|Excelsior Maassluis|
+3899|Anorthosis Famagusta|
+16486|CF Fuenlabrada|
+13702|CF Rayo Majadahonda|
+29808|Tilykratis Lefkadas|
+12043|Dinamo Barnaul|
+37339|OF Ierapetras|
+5784|Aarhus Fremad|
+239|Viking Fotballklubb|
+5714|Dalum IF|
+20979|Viby IF|
+49189|Cumbernauld Colts FC|
+30|FC Hansa Rostock|
+69|SSV Ulm 1846|
+47880|CD Ebro|
+12697|UE Sant Andreu|
+7052|CF Villanovense|
+3867|Boreham Wood FC|
+22235|Boldklubben Marienlyst|
+12335|Solihull Moors|
+2241|Kashima Antlers FC|
+50713|Aris Avatou|
+3471|Linfield FC|
+4391|Buducnost Podgorica|
+17959|FC Vitebsk|
+2761|FK Haugesund|
+32832|FK Riteriai|
+3901|RAAL La Louvière|
+3243|KamAZ Naberezhnye Chelny|
+67939|Viktoriya Sumy|
+26789|FC Pro Vercelli 1892|
+37169|Puskás Akadémia FC|
+7197|Potenza Calcio|
+947|Boldklubben af 1893|
+75635|Svendborg fB - Oure FA|
+938|FC Thun|
+49306|Balkany Zorya|
+28457|East Kilbride FC|
+32036|Avangard Kramatorsk|
+3723|Metallurg Lipetsk|
+5733|Nyköbing FC|
+630|Racing Santander|
+44482|BSC Glasgow|
+1034|Grimsby Town|
+3984|Ilioupoli|
+64|SV 07 Elversberg|
+40604|Arda Kardzhali|
+6673|SKA Rostov-na-Donu|
+67241|Kuban Krasnodar|
+45913|Zvezda St. Petersburg|
+67107|FC Leningradets|
+37029|FK Dolgoprudnyi|
+61761|SC Metalurg Zaporizhya|
+53629|Agrobiznes Volochysk|
+58065|Veles Moscow|
+8818|FC Botosani|
+5849|Víkingur Reykjavík|
+11344|Dinamo Batumi|
+7087|MFK Ruzomberok|
+5084|Valmiera FC|
+65424|Rubikon Kyiv|
+74872|Dinaz Vyshgorod|
+3804|Kelty Hearts FC|
+74869|VPK-Agro|
+74867|FC Uzhgorod|
+3837|Fredrikstad Fotballklubb|
+27114|KF Egnatia|
+8568|AD Ceuta FC|
+30697|Podillya Khmelnytskyi|
+13241|UD Ibiza|
+26142|Blackburn United FC|
+23617|Lossiemouth FC|
+49675|Hilleröd Fodbold|
+5660|Linlithgow Rose FC|
+24420|UD Logroñés|
+49806|CF Lorca Deportiva|
+50260|Internacional de Madrid|
+11259|CD Alcoyano|
+4542|Cultural Leonesa|
+10734|The New Saints|
+1098|Stockport County|
+3258|Shamrock Rovers|
+37914|Alashkert Yerevan FC|
+9211|Bohemian|Bohemian Football Club
+8780|Sligo Rovers|
+76|Vålerengens Idrettsforening|
+324|Pogon Szczecin|
+12456|Türkgücü München|
+12065|Torpedo Vladimir|
+5751|Nairn County FC|
+23692|University of Stirling FC|
+3535|Ulsan Hyundai|Ulsan Hyundai Football Club
+3461|Larne FC|
+4644|FC Shkupi|
+33741|FC Drita|
+4059|NS Mura|
+10532|B36 Tórshavn|
+41133|Iberia 1999 Tbilisi|
+23371|Paide Linnameeskond|
+5223|Maccabi Netanya|
+7567|FK Radnicki Nis|
+2714|FC Zimbru Chisinau|
+10803|SV Spakenburg|
+12045|Dinamo Stavropol|
+23621|Turriff United FC|
+3459|Clachnacuddin FC|
+3458|Forres Mechanics FC|
+12048|Druzhba Maikop|
+23303|Civil Service Strollers FC|
+53286|CA Cirbonero|
+7119|UD Vilafranquense|
+3348|CD Trofense|
+1225|FC Haka|
+53453|FC Ararat-Armenia|
+1391|Zalaegerszegi TE FC|
+3654|Kalmar Fotbollförening|
+101634|FC Khust|
+45200|Chayka Petropavlivska Borshchagivka|
+101362|PFC Zvyagel|
+78749|Forte Taganrog|
+46643|FC Petrocub Hincesti|
+6567|Auchinleck Talbot FC|
+20603|Bonnyrigg Rose FC|
+24232|Bo'ness United FC|
+26154|Tranent FC|
+91328|Dinamo Vladivostok|
+21322|Atlético Sanluqueño CF|
+13240|Sestao River|
+21600|Makedonikos Neapolis|
+22783|Kalju FC|
+8606|FK Auda|
+4040|FK Partizani|
+21875|Stjarnan Gardabaer|
+4639|FK Mornar Bar|
+1102|Vaasan Palloseura|
+41061|Corvinul Hunedoara|
+12163|Paksi FC|
+46710|Zira FC|
+33206|FC Llapi|
+36999|Sumgayit PFC|
+3189|Ilves Tampere|
+967|Cherno More Varna|
+65683|Kuban Holding Pavlovskaya|
+11123|Mashuk-KMV Pyatigorsk|
+118796|Revera 1908 Ivano-Frankivsk|
+97548|FC Lisne|
+30686|FC Milsami Orhei|
+110586|UCSA Tarasivka|
+4097|US Catanzaro|
+86787|Skala 1911 Stryi|
+117533|Stroitel Kamensk-Shakhtinskiy|
+99200|Kosmos Dolgoprudnyi|
+14590|Spartak Kostroma|
+6168|Barrow AFC|
+12020|Harrogate Town|
+1909|Holstebro Boldklub|
+8758|Diagoras Rodou|
+16253|Broxburn Athletic FC|
+3708|Barakaldo CF|
+34888|Salford City|
+38204|Lincoln Red Imps FC|
+24832|Víkingur Gøta|
+10613|AC Virtus Acquaviva|
+60368|FC Noah Yerevan|
+10603|Floriana FC|
+38208|St Joseph's FC|
+17149|Hamrun Spartans|
+41916|Inter Club d'Escaldes|
+1918|FC Prishtina|
+23777|SJK Seinäjoki|
+10617|Tre Fiori FC|
+69752|FC Hegelmann|
+11065|FK Decic Tuzi|
+3070|FK Sutjeska Niksic|
+43032|FC Bruno's Magpies|
+10262|Birkirkara FC|
+64780|Atlètic Club d'Escaldes|
+1033|Valur Reykjavík|
+13467|Racing FC Union Luxembourg|
+28931|BFC Daugavpils|
+14178|Neman Grodno|
+24349|La Fiorita 1967|
+10854|FC Santa Coloma|
+23559|FK Banga Gargzdai|
+588|FC Dinamo City|
+6055|ETO FC|
+44360|Araz-Nakhchivan|
+51316|FC Kosice|
+5767|Middelfart Boldklub|
+6430|Uralets-TS Nizhniy Tagil|
+5650|Pontevedra CF|
+3820|Mansfield Town|
+220|FC Gütersloh|
+2821|FC Lisse|
+78|VfB Lübeck|
+440|Hallescher FC|
+2984|Egaleo FC|
+15122|Nart Cherkessk|
+132877|Dengoff Denykhivka|
+23110|FK Chelyabinsk|
+67509|Torrent CF|
+3698|Chelmsford City|
+1127|FC Halifax Town|
+3539|Tamworth FC|
+55398|Ourense CF|
