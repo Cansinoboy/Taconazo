@@ -309,3 +309,9 @@ function renderEnd() {
 }
 
 show('home');
+
+// Nombre de ejemplo inventado, distinto cada vez
+{
+  const ej = ['Toni Regate', 'Pichichi Pérez', 'Lucas Chilena', 'Manu Vaselina', 'Rafa Cañonazo', 'Dani Rabona', 'Sergi Volea', 'Kike Tiki-Taka', 'Paco Taconazo', 'Lolo Larguero'];
+  $('name').placeholder = 'Ej: ' + ej[Math.floor(Math.random() * ej.length)];
+}
