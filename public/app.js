@@ -97,6 +97,29 @@ $('answer').addEventListener('input', () => {
   }, 120);
 });
 
+// Móvil con el teclado abierto: modo compacto para que se vean la pregunta, las sugerencias y la caja.
+// Solo cuando el teclado de verdad ocupa pantalla (la parte visible encoge), no por tener el foco.
+const narrow = matchMedia('(max-width: 899px)');
+const vvH = () => (window.visualViewport ? visualViewport.height : window.innerHeight);
+const fullH = {}; // alto máximo visto para cada ancho (girar el móvil cambia el ancho; el teclado no)
+function updateKeyboard() {
+  const h = vvH();
+  const w = window.innerWidth;
+  if (!(h <= fullH[w])) fullH[w] = h;
+  const on = narrow.matches && document.activeElement === $('answer') && h < fullH[w] * 0.8;
+  const was = document.body.classList.contains('kb');
+  document.body.classList.toggle('kb', on);
+  if (on) {
+    const stage = document.querySelector('.stage');
+    window.scrollTo(0, Math.max(0, stage.getBoundingClientRect().top + window.scrollY - 8));
+  } else if (was) window.scrollTo(0, 0);
+}
+updateKeyboard();
+$('answer').addEventListener('focus', () => setTimeout(updateKeyboard, 300));
+$('answer').addEventListener('blur', () => setTimeout(updateKeyboard, 0));
+if (window.visualViewport) visualViewport.addEventListener('resize', () => setTimeout(updateKeyboard, 50));
+else window.addEventListener('resize', () => setTimeout(updateKeyboard, 50));
+
 $('answerForm').onsubmit = e => {
   e.preventDefault();
   const text = $('answer').value.trim(); if (!text) return;
@@ -237,7 +260,7 @@ function renderGame() {
   $('answer').placeholder = g.expect === 'club' ? 'Escribe un club…' : 'Escribe un futbolista…';
   const amAlive = room.players.find(p => p.id === me)?.alive;
   $('answerForm').classList.toggle('hidden', !myTurn);
-  if (!myTurn) { clearSuggest(); $('answer').value = ''; }
+  if (!myTurn) { clearSuggest(); $('answer').value = ''; document.body.classList.remove('kb'); }
   if (myTurn) setTimeout(() => $('answer').focus(), 0);
   if (!amAlive) $('feedback').textContent = 'Estás eliminado. Puedes seguir mirando la partida.';
   else if (!myTurn) $('feedback').textContent = '';

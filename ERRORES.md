@@ -47,3 +47,6 @@ Estado: ✅ corregido · ⏳ pendiente · 💬 a decidir con Jordi
 
 ## Notas
 - La prueba automática de reconexión fallaba en Windows porque esperaba solo 0,2 s a que se notara la desconexión. Era la prueba, no el juego: ahora espera lo necesario.
+
+## Ronda 3: vista móvil (10-dic)
+13. ✅ Con el teclado abierto en el móvil, la caja de respuesta y las sugerencias quedaban tapadas (solo se veía el temporizador). Ahora, cuando el teclado encoge la pantalla, la partida pasa a un modo compacto: temporizador pequeño al lado de la pregunta, sugerencias y caja justo debajo. Probado en 320, 390 y 412 px de ancho; sin desbordes horizontales en ninguna pantalla.
