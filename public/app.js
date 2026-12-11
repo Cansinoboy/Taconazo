@@ -101,6 +101,16 @@ $('againBtn').onclick = () => socket.emit('again', null, r => {
 });
 function exit() { socket.emit('leave'); clearSession(); room = null; me = null; history.replaceState(null, '', location.pathname); show('home'); }
 $('leaveBtn').onclick = exit; $('exitBtn').onclick = exit;
+// Salir de la partida: si sigues vivo, pide un segundo toque porque quedas eliminado
+let quitArmed = null;
+$('quitBtn').onclick = () => {
+  const alive = room?.state === 'playing' && room.players.find(p => p.id === me)?.alive;
+  if (!alive || quitArmed) { clearTimeout(quitArmed); quitArmed = null; resetQuit(); return exit(); }
+  $('quitBtn').classList.add('armed');
+  $('quitBtn').querySelector('span').textContent = '¿Seguro? Quedarás eliminado';
+  quitArmed = setTimeout(() => { quitArmed = null; resetQuit(); }, 3000);
+};
+function resetQuit() { $('quitBtn').classList.remove('armed'); $('quitBtn').querySelector('span').textContent = 'Salir'; }
 $('copyBtn').onclick = async () => {
   const url = location.origin + location.pathname + '?sala=' + room.code;
   try { await navigator.clipboard.writeText(url); toast('Enlace copiado'); } catch { toast(url); }

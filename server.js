@@ -76,8 +76,8 @@ io.on('connection', socket => {
     if (p) { p.connected = true; clearTimeout(p.dropTimer); }
   }
 
-  function removeNow(r, id) {
-    r.removePlayer(id);
+  function removeNow(r, id, reason) {
+    r.removePlayer(id, reason);
     if (r.humans().length === 0) { r.destroy(); rooms.delete(r.code); broadcastPublicList(); }
     else broadcast(r, { type: 'update' });
   }
@@ -88,7 +88,7 @@ io.on('connection', socket => {
     const r = room, id = myId;
     room = null; myId = null;
     socket.leave(r.code);
-    removeNow(r, id);
+    removeNow(r, id, 'ha abandonado la partida');
   }
 
   // Desconexión (recarga, móvil bloqueado, red): se le guarda el sitio un rato

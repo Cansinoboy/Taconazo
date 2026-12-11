@@ -106,6 +106,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible, .seg input:focus-v
 .game { display: flex; flex-direction: column; gap: 14px; }
 .game-players { display: flex; flex-direction: column; gap: 8px; }
 .only-wide { display: none; }
+.btn-back.quit { align-self: flex-start; }
+.btn-back.quit.armed { background: var(--bad-soft); color: var(--bad-text); }
 .gplayers { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px 4px; }
 .gplayers li { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
 .gplayers .av { width: 42px; height: 42px; box-shadow: 0 0 0 3px var(--bg); }

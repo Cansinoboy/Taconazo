@@ -38,11 +38,11 @@ class Room {
 
   humans() { return this.players.filter(p => !p.bot); }
 
-  removePlayer(id) {
+  removePlayer(id, reason = 'se ha desconectado') {
     const p = this.player(id);
     if (!p) return;
     if (this.state === 'playing' && p.alive) {
-      this.eliminate(id, 'se ha desconectado');
+      this.eliminate(id, reason);
     }
     this.players = this.players.filter(x => x.id !== id);
     if (this.hostId === id) this.hostId = this.players[0]?.id || null;
