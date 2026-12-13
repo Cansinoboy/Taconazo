@@ -25,7 +25,7 @@ const MIN_EXTRA_PLAYERS = 5;
 const MIN_PLAYER_FAME = 3;
 const MAX_ALIASES = 8;
 // Filiales, canteras y selecciones que Wikidata clasifica como club
-const NOT_FIRST_TEAM = /(\s(B|C|D|II|III|2)$)|"[BCD]"|\b(U-?\d{2}|Sub-?\d{2}|Under-?\d{2})\b|\b(juvenil|reserves?|primavera|cantera|youth sector)\b|\b(FC|SC|CF|United|Roar|Glory)\s+Youth\b|^selecci[oó]n\b|\bnational\b.*\bteam\b|f[uú]tbol base/i;
+const NOT_FIRST_TEAM = /(\s(B|C|D|II|III|2)$)|"[BCD]"|\b(U-?\d{2}|Sub-?\d{2}|Under-?\d{2})\b|\b(juvenil|reserves?|primavera|cantera|youth sector)\b|\b(FC|SC|CF|United|Roar|Glory)\s+Youth\b|^selecci[oó]n\b|\bnational\b.*\bteam\b|f[uú]tbol base|femenil|femenino|feminino|women|ladies/i;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const qid = u => u.slice(u.lastIndexOf('/') + 1);
@@ -176,6 +176,12 @@ async function main() {
   const playerIds = [...players.keys()].sort();
   console.log(`  ${playerIds.length} futbolistas`);
 
+  // País de cada club: para fundir duplicados solo dentro del mismo país
+  const countryRows = await fetchMissing('club_country', clubIds, 300, 1, async ids => (await sparql(`
+    SELECT ?c ?v WHERE { VALUES ?c { ${values(ids)} } ?c wdt:P17 ?v }`)).map(r => [qid(r.c), qid(r.v)]));
+  const clubCountry = new Map();
+  for (const [c, v] of countryRows) clubCountry.set(c, (clubCountry.get(c) || new Set()).add(v));
+
   console.log('4/4 Nombres de futbolistas');
   const playerLabelRows = await fetchMissing('player_labels', playerIds, 400, 2, async ids => (await sparql(`
     SELECT ?p ?kind ?v ?lang WHERE { VALUES ?p { ${values(ids)} }
@@ -204,15 +210,17 @@ async function main() {
   };
   // Sin repetidos ni el mismo nombre con las palabras cambiadas de orden ("Messi Lionel")
   const words = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).sort().join(' ');
+  const ordered = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).join(' ');
   const aliasList = (e, name, isPlayer = false) => {
-    const seen = new Set([words(name)]);
+    const seen = new Set([words(name), ordered(name)]);
     // Nombre y primer apellido de los nombres largos: "Sergio Canales Madrazo" → "Sergio Canales"
     const short = !isPlayer ? [] : Object.values(e.label).map(clean).map(n => n.split(' '))
       .filter(w => (w.length === 3 || w.length === 4) && w.every(x => /^\p{Lu}/u.test(x)))
       .map(w => `${w[0]} ${w[w.length - 2]}`);
     return [...Object.values(e.label), ...short, ...e.alias].map(clean)
       .filter(a => a.length >= 3 && a.length <= 40 && !/[()]/.test(a))
-      .filter(a => { const w = words(a); if (!w || seen.has(w)) return false; seen.add(w); return true; })
+      // Con 2 palabras se respeta el orden ("Heung-min Son" y "Son Heung-min" valen las dos)
+      .filter(a => { const w = a.split(' ').length <= 2 ? ordered(a) : words(a); if (!w || seen.has(w)) return false; seen.add(w); return true; })
       .slice(0, MAX_ALIASES);
   };
 
@@ -229,10 +237,24 @@ async function main() {
     return name && !NOT_FIRST_TEAM.test(name) && !e.alias.some(a => RESERVE_ALIAS.test(a));
   }));
   const playerByName = new Map(); // nombre -> fama máxima con ese nombre
+  const surnameFame = new Map(); // apellido (última palabra del nombre) -> fama máxima
   for (const id of playerIds) {
-    const n = words(pick(pnames.get(id)));
-    if (n) playerByName.set(n, Math.max(playerByName.get(n) || 0, players.get(id).s));
+    const name = pick(pnames.get(id));
+    const n = words(name);
+    if (!n) continue;
+    const fame = players.get(id).s;
+    playerByName.set(n, Math.max(playerByName.get(n) || 0, fame));
+    const last = ordered(name).split(' ').pop();
+    if (last && last.length >= 4) surnameFame.set(last, Math.max(surnameFame.get(last) || 0, fame));
   }
+  // Alias que en realidad apuntan a otro futbolista mucho más famoso: "messi" en Carlos Ruiz,
+  // "Turkish Messi", o el nombre de otro: se descartan
+  const borrowsFame = (alias, ownName, fame) => {
+    if ((playerByName.get(words(alias)) || 0) > fame) return true;
+    const own = new Set(ordered(ownName).split(' '));
+    return ordered(alias).split(' ').some(w => !own.has(w) && (surnameFame.get(w) || 0) >= Math.max(40, 2 * fame));
+  };
+  const records = [];
   for (const id of playerIds) {
     if (players.get(id).s < MIN_PLAYER_FAME) continue;
     const e = pnames.get(id);
@@ -241,16 +263,43 @@ async function main() {
     const p = players.get(id);
     const clubs = [...p.clubs].filter(c => firstTeam.has(c));
     if (!clubs.length) continue;
-    clubs.forEach(c => usedClubs.add(c));
-    // Un alias que es el nombre de otro futbolista más conocido se descarta (errores o vandalismo en Wikidata)
-    const aliases = aliasList(e, name, true).filter(a => !((playerByName.get(words(a)) || 0) > p.s));
-    plines.push(`${id}|${name}|${p.s}|${clubs.join(',')}|${aliases.join(';')}`);
+    const aliases = aliasList(e, name, true).filter(a => !borrowsFame(a, name, p.s));
+    records.push({ id, name, s: p.s, clubs, aliases });
+  }
+
+  // Clubes duplicados con el mismo nombre y casi sin futbolistas (otra ficha del mismo club): se funden en el grande
+  const clubSize = new Map();
+  for (const r of records) for (const c of r.clubs) clubSize.set(c, (clubSize.get(c) || 0) + 1);
+  const CLUB_WORDS = new Set(['fc', 'cf', 'ac', 'sc', 'cd', 'afc', 'club', 'clube', 'futbol', 'football', 'futebol', 'de', 'del', 'da', 'do', 'the', 'sad', 'calcio']);
+  const clubKey = n => ordered(n).split(' ').filter(w => !CLUB_WORDS.has(w)).join(' ');
+  const bigByKey = new Map(); // país + nombre sin "FC", "Club"... -> club con más futbolistas
+  const keysOf = c => {
+    const names = Object.values(clubNames.get(c).label).map(clubKey).filter(Boolean);
+    return [...(clubCountry.get(c) || [])].flatMap(country => names.map(n => country + ':' + n));
+  };
+  for (const c of clubSize.keys()) for (const k of keysOf(c)) {
+    const cur = bigByKey.get(k);
+    if (!cur || clubSize.get(c) > clubSize.get(cur)) bigByKey.set(k, c);
+  }
+  const mergeInto = new Map();
+  for (const c of clubSize.keys()) {
+    if (clubSize.get(c) > 20) continue;
+    const big = keysOf(c).map(k => bigByKey.get(k)).find(b => b && b !== c && clubSize.get(c) * 10 <= clubSize.get(b));
+    if (big) mergeInto.set(c, big);
+  }
+  for (const r of records) r.clubs = [...new Set(r.clubs.map(c => mergeInto.get(c) || c))];
+  console.log(`  ${mergeInto.size} clubes duplicados fundidos`);
+  if (process.env.SHOW_MERGES) for (const [a, b] of mergeInto) console.log(`    ${pickClub(clubNames.get(a))} (${clubSize.get(a)}) → ${pickClub(clubNames.get(b))} (${clubSize.get(b)})`);
+
+  for (const r of records) {
+    r.clubs.forEach(c => usedClubs.add(c));
+    plines.push(`${r.id}|${r.name}|${r.s}|${r.clubs.join(',')}|${r.aliases.join(';')}`);
   }
   const clines = ['# Generado por scripts/import-wikidata.js desde Wikidata (CC0). No editar a mano.',
     '# qid|Nombre|alias;alias'];
+  clubSize.clear();
+  for (const r of records) for (const c of r.clubs) clubSize.set(c, (clubSize.get(c) || 0) + 1);
   // Para cada nombre o alias, el club con más futbolistas que lo usa
-  const clubSize = new Map();
-  for (const line of plines.slice(2)) for (const c of line.split('|')[3].split(',')) clubSize.set(c, (clubSize.get(c) || 0) + 1);
   const clubByName = new Map();
   for (const id of usedClubs) {
     const e = clubNames.get(id);
@@ -259,15 +308,27 @@ async function main() {
       if (!cur || clubSize.get(id) > clubSize.get(cur)) clubByName.set(w, id);
     }
   }
+  // Palabras que aparecen en muchos nombres de club ("Athletic", "United", "Real"): no valen solas como alias
+  const tokenClubs = new Map();
+  for (const id of usedClubs) for (const t of new Set(ordered(pickClub(clubNames.get(id))).split(' '))) tokenClubs.set(t, (tokenClubs.get(t) || 0) + 1);
+  const generic = a => { const w = ordered(a).split(' '); return w.length === 1 && (tokenClubs.get(w[0]) || 0) >= 5; };
+  // "Luton Town Football Club" → "Luton Town" (el nombre largo queda como alias)
+  const LONG_SUFFIX = /\s+(Association Football Club|Football Club|A\.?F\.?C\.?|F\.?C\.?)$/;
   for (const id of clubIds) {
     if (!usedClubs.has(id)) continue;
     const e = clubNames.get(id);
     const name = pickClub(e);
     // Un alias que es el nombre de otro club se descarta (había "Real Madrid" como alias de Barracas Central)
-    const aliases = aliasList(e, name).filter(a => clubByName.get(words(a)) === id);
+    const aliases = aliasList(e, name).filter(a => clubByName.get(words(a)) === id && !generic(a));
     // Si su nombre es el de un club más grande (Manchester 62 se llamó "Manchester United F.C."), usa su alias
     let shown = name;
     if (clubByName.get(words(name)) !== id && aliases.length) shown = aliases.shift();
+    const short = shown.replace(LONG_SUFFIX, '');
+    if (short !== shown && short.length >= 4 && !generic(short)) { aliases.unshift(shown); shown = short; }
+    const shownKey = ordered(shown);
+    const finalAliases = aliases.filter(a => ordered(a) !== shownKey);
+    clines.push(`${id}|${shown}|${finalAliases.join(';')}`);
+    continue;
     clines.push(`${id}|${shown}|${aliases.join(';')}`);
   }
   // Correspondencia con los id antiguos de la lista curada (columna 4 de clubs.txt)

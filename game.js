@@ -3,6 +3,8 @@ const TURN_MS = Number(process.env.TURN_MS || 10000);
 const GRACE_MS = 400; // margen por latencia de red
 const COUNTDOWN_MS = Number(process.env.COUNTDOWN_MS ?? 3000); // cuenta atrás antes del primer turno
 
+const { normalize } = require('./data');
+
 class Room {
   constructor({ code, isPublic, maxPlayers, db, onChange }) {
     this.code = code;
@@ -170,8 +172,13 @@ class Room {
 
   answerPlayer(me, text) {
     const g = this.game;
-    const candidates = this.db.findPlayers(text);
+    let candidates = this.db.findPlayers(text);
     if (!candidates.length) return { ok: false, retry: true, message: `No reconozco a "${text}". Prueba con otro nombre o escríbelo completo.` };
+    // Si el nombre escrito es exactamente el de un futbolista famoso, es ese y no otro con un alias parecido
+    // (p. ej. "Ronaldinho" no puede valer como Ronaldo Nazário, al que de joven también llamaban así)
+    const q = normalize(text);
+    const exact = candidates.filter(c => c.fame >= 1e9 && normalize(c.name) === q);
+    if (exact.length) candidates = exact;
     let pick = candidates.find(c => !g.usedPlayers.has(c.id) && (!g.anchor || c.clubs.has(g.anchor.id)))
       || candidates.find(c => !g.anchor || c.clubs.has(g.anchor.id))
       || candidates[0];

@@ -71,6 +71,11 @@ function lookup(index, text, isClub) {
   const q = normalize(text, isClub);
   if (!q) return [];
   if (index.has(q)) return [...index.get(q)];
+  // Nombres coreanos, chinos... se escriben en los dos órdenes: "Heung-min Son" = "Son Heung-min"
+  const w = q.split(' ');
+  if (!isClub && w.length >= 2 && w.length <= 3) {
+    for (const k of [[w[w.length - 1], ...w.slice(0, -1)].join(' '), [...w.slice(1), w[0]].join(' ')]) if (index.has(k)) return [...index.get(k)];
+  }
   const tolerance = q.length >= 9 ? 2 : q.length >= 4 ? 1 : 0;
   if (!tolerance) return [];
   let best = tolerance + 1;
@@ -156,7 +161,8 @@ function load() {
 
   const clubPlayers = new Map([...clubs.keys()].map(id => [id, new IdList()]));
   for (const p of players.values()) p.clubs.forEach(c => clubPlayers.get(c)?.push(p.id)); // ids únicos: push directo
-  for (const c of clubs.values()) c.fame = clubPlayers.get(c.id).size;
+  // Los clubes de la lista curada van delante cuando un nombre es ambiguo ("Juventus", "Athletic")
+  for (const c of clubs.values()) c.fame = clubPlayers.get(c.id).size + (/^Q\d+$/.test(c.id) ? 0 : 1e6);
 
   // Alias automáticos para clubes: cada palabra del nombre que solo aparece en un club ("Brighton", "Sassuolo")
   const tokenCount = new Map();
@@ -187,7 +193,16 @@ function load() {
       for (const id of ids) if ((score.get(id) ?? -1) < sc) score.set(id, sc);
     }
     const hits = [...score].map(([id, sc]) => ({ name: entries.get(id).name, score: sc, fame: entries.get(id).fame || 0 }));
-    hits.sort((a, b) => b.score - a.score || b.fame - a.fame);
+    // Manda el nombre que se ve, no los alias (nombres completos, apodos tipo "el Messi turco"):
+    // si coincide el nombre, sube; si además es un famoso de la lista curada, va delante aunque
+    // solo coincida el principio ("beck" → Beckham antes que un tal Beck)
+    const rank = h => {
+      const nm = normalize(h.name, isClub);
+      const nameHit = nm === q || nm.startsWith(q) || nm.includes(' ' + q);
+      // y si el nombre empieza por lo escrito, un poco más ("ath" → Athletic Club antes que Charlton Athletic)
+      return h.score + (nameHit ? 0.5 : -0.5) + (nm.startsWith(q) ? 0.25 : 0) + (nameHit && h.fame >= (isClub ? 1e6 : 1e9) ? 1.5 : 0);
+    };
+    hits.sort((a, b) => rank(b) - rank(a) || b.fame - a.fame);
     const out = [];
     for (const h of hits) { if (!out.includes(h.name)) out.push(h.name); if (out.length >= limit) break; }
     return out;
