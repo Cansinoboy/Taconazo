@@ -59,3 +59,9 @@ Estado: ✅ corregido · ⏳ pendiente · 💬 a decidir con Jordi
 18. ✅ Filtros contra errores de Wikidata: fuera filiales (Barça C, Bilbao Athletic...), canteras y selecciones; alias que son el nombre de otro club o futbolista más conocido (había "Real Madrid" como alias de Barracas Central).
 19. ✅ Memoria: el servidor gratuito tiene 512 MB; con estos datos usa unos 300 MB.
 20. 💬 De los futbolistas con 200+ partidos en Transfermarkt, el 98 % se reconoce. Faltan algunos con el nombre escrito de otra forma o sin artículo en 3 Wikipedias.
+
+## Ronda 4: base de datos de Wikidata (13-dic)
+Pruebas: 60 partidas automáticas con bots (1.507 respuestas, ninguna incoherente), unas 250 búsquedas típicas (apellidos, apodos, clubes en español), 46 relaciones conocidas (Messi-Inter Miami, Torres-Sagan Tosu, Butragueño-Celaya…, todas bien) y 4 partidas de práctica en el navegador escribiendo y tocando sugerencias (87 turnos).
+16. ✅ "Ronaldinho" en el Real Madrid se aceptaba como Ronaldo Nazário (en Wikidata tiene ese alias). Ahora, si lo escrito es exactamente el nombre de un famoso, solo vale ese. Test: test/names-check.js.
+17. ✅ Sugerencias mal ordenadas: "beck" daba Andreas Beck y no Beckham; "cesa" daba Maldini y Rui Costa (por su nombre completo) y no Júlio César; "mes" daba al "Messi turco". Ahora manda el nombre que se ve, y los famosos van delante.
+18. ⏳ (datos, hilo de base de datos) Alias basura de Wikidata: Carlos Ruiz tiene el alias "messi" (vale "Messi" como él en sus clubes); Oldham Athletic tiene "Athletic" y sale antes que el Athletic Club; clubes duplicados casi vacíos con el mismo nombre (Sevilla FC, Juventus, Santos FC, Athletic Club); nombres largos en inglés ("Bradford City Association Football Club"); "Heung-min Son" no se reconoce (sí "Son").

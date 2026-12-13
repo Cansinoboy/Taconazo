@@ -187,7 +187,15 @@ function load() {
       for (const id of ids) if ((score.get(id) ?? -1) < sc) score.set(id, sc);
     }
     const hits = [...score].map(([id, sc]) => ({ name: entries.get(id).name, score: sc, fame: entries.get(id).fame || 0 }));
-    hits.sort((a, b) => b.score - a.score || b.fame - a.fame);
+    // Manda el nombre que se ve, no los alias (nombres completos, apodos tipo "el Messi turco"):
+    // si coincide el nombre, sube; si además es un famoso de la lista curada, va delante aunque
+    // solo coincida el principio ("beck" → Beckham antes que un tal Beck)
+    const rank = h => {
+      const nm = normalize(h.name, isClub);
+      const nameHit = nm === q || nm.startsWith(q) || nm.includes(' ' + q);
+      return h.score + (nameHit ? 0.5 : -0.5) + (nameHit && h.fame >= 1e9 ? 1.5 : 0);
+    };
+    hits.sort((a, b) => rank(b) - rank(a) || b.fame - a.fame);
     const out = [];
     for (const h of hits) { if (!out.includes(h.name)) out.push(h.name); if (out.length >= limit) break; }
     return out;
