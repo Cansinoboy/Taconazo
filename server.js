@@ -163,6 +163,8 @@ io.on('connection', socket => {
   socket.on('suggest', ({ q } = {}, cb = () => {}) => {
     const g = room && room.game;
     if (!g || room.state !== 'playing' || g.turnId !== myId) return cb([]);
+    // Sin sugerencias para el primer futbolista de la cadena: tiene que salir de tu cabeza (Jordi, 13-dic)
+    if (!g.anchor) return cb([]);
     cb(db.suggest(g.expect, String(q || '').slice(0, 40), 4));
   });
   socket.on('leave', leave);
