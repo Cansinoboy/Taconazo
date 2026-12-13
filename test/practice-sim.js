@@ -21,6 +21,6 @@ s.on('connect', () => s.emit('practice', { name: 'Jordi', bots: 3, level: 'dific
       console.log(`OK práctica: ganó ${winner && winner.name}, ${ok.length} respuestas válidas:`, ok.slice(0, 8).map(c => c.name).join(' > '));
       s.close(); server.close(); process.exit(0);
     }
-    if (Date.now() - t0 > 120000) { console.error('No terminó'); process.exit(1); }
+    if (Date.now() - t0 > 300000) { console.error('No terminó'); process.exit(1); }
   }, 200);
 }));

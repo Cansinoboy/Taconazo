@@ -31,18 +31,29 @@ function levenshtein(a, b) {
   return prev[b.length];
 }
 
+// Decodifica línea a línea: si se lee el archivo entero como un solo texto, cada nombre guardado
+// mantiene vivo en memoria el archivo completo (15 MB de Wikidata)
 function readLines(file) {
-  return fs.readFileSync(path.join(__dirname, 'data', file), 'utf8')
-    .split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
+  const buf = fs.readFileSync(path.join(__dirname, 'data', file));
+  const lines = [];
+  for (let start = 0; start < buf.length;) {
+    let end = buf.indexOf(10, start);
+    if (end < 0) end = buf.length;
+    const l = buf.toString('utf8', start, end).trim();
+    if (l && !l.startsWith('#')) lines.push(l);
+    start = end + 1;
+  }
+  return lines;
 }
 
 function buildIndex(entries, isClub) {
-  const index = new Map(); // clave normalizada -> Set(ids)
+  const index = new Map(); // clave normalizada -> [ids] (arrays: ocupan mucha menos memoria que Set)
   const add = (key, id) => {
     const k = normalize(key, isClub);
     if (!k) return;
-    if (!index.has(k)) index.set(k, new Set());
-    index.get(k).add(id);
+    const ids = index.get(k);
+    if (!ids) index.set(k, [id]);
+    else if (!ids.includes(id)) ids.push(id);
   };
   for (const e of entries) {
     add(e.name, e.id);
@@ -72,49 +83,64 @@ function lookup(index, text, isClub) {
   return best <= tolerance ? [...found] : [];
 }
 
+// Lista de ids con la interfaz de Set que usa game.js (has, add, size) pero mucho más ligera:
+// con más de 100.000 futbolistas, un Set por futbolista no cabe en la memoria del servidor.
+class IdList extends Array {
+  has(id) { return this.includes(id); }
+  add(id) { if (!this.includes(id)) this.push(id); return this; }
+  get size() { return this.length; }
+}
+const idList = ids => IdList.from(new Set(ids));
+
 function readOptional(file) {
   return fs.existsSync(path.join(__dirname, 'data', file)) ? readLines(file) : [];
 }
 
 function load() {
   const clubs = new Map();
-  const tmToClub = new Map(); // id de Transfermarkt -> id del juego
+  const wdToClub = new Map(); // id de Wikidata (Q...) -> id del juego
   for (const line of readLines('clubs.txt')) {
-    const [id, name, aliases = '', tmId] = line.split('|');
+    const [id, name, aliases = '', wdId] = line.split('|');
     clubs.set(id, { id, name, aliases: aliases.split(';').filter(Boolean) });
-    if (tmId) tmToClub.set(tmId.trim(), id);
+    if (wdId) wdId.split(',').map(s => s.trim()).filter(Boolean).forEach(q => wdToClub.set(q, id));
   }
-  // Clubes extra de Transfermarkt que no están en la lista curada
-  for (const line of readOptional('tm_clubs.txt')) {
-    const [tmId, name, full = ''] = line.split('|');
-    if (tmToClub.has(tmId)) continue;
-    const id = 'tm' + tmId;
-    clubs.set(id, { id, name, aliases: full ? [full] : [] });
-    tmToClub.set(tmId, id);
+  // Clubes de Wikidata que no están en la lista curada (si lo están, se suman sus alias)
+  for (const line of readOptional('wd_clubs.txt')) {
+    const [wdId, name, aliases = ''] = line.split('|');
+    const extra = aliases.split(';').filter(Boolean);
+    if (wdToClub.has(wdId)) {
+      const c = clubs.get(wdToClub.get(wdId));
+      [name, ...extra].forEach(a => { if (a !== c.name && !c.aliases.includes(a)) c.aliases.push(a); });
+      continue;
+    }
+    clubs.set(wdId, { id: wdId, name, aliases: extra });
+    wdToClub.set(wdId, wdId);
   }
 
   const players = new Map();
   const errors = [];
-  const byName = new Map(); // nombre normalizado -> jugadores de Transfermarkt con ese nombre
-  for (const line of readOptional('tm_players.txt')) {
-    const [tmId, name, fame, clubList = ''] = line.split('|');
-    const id = 'tm' + tmId;
-    const clubIds = clubList.split(',').map(c => tmToClub.get(c)).filter(Boolean);
-    const p = { id, name, aliases: [], clubs: new Set(clubIds), fame: Number(fame) || 0, source: 'transfermarkt' };
+  const byName = new Map(); // nombre normalizado -> jugadores de Wikidata con ese nombre
+  for (const line of readOptional('wd_players.txt')) {
+    const [id, name, fame, clubList = '', aliases = ''] = line.split('|');
+    const clubIds = clubList.split(',').map(c => wdToClub.get(c)).filter(Boolean);
+    const p = { id, name, aliases: aliases.split(';').filter(Boolean), clubs: idList(clubIds), fame: Number(fame) || 0, source: 'wikidata' };
     players.set(id, p);
-    const key = normalize(name);
-    if (!byName.has(key)) byName.set(key, []);
-    byName.get(key).push(p);
+    [name, ...p.aliases].forEach((n, i) => {
+      const key = normalize(n);
+      if (!byName.has(key)) byName.set(key, []);
+      if (!byName.get(key).some(x => x.p === p)) byName.get(key).push({ p, byLabel: i === 0 });
+    });
   }
-  // Lista curada: completa a los de Transfermarkt (temporadas anteriores a 2012, ligas no cubiertas) o los añade
+  // Lista curada: corrige o completa a los de Wikidata (apodos, clubes que faltan) o los añade
   for (const line of readLines('players.txt')) {
     const [name, aliases = '', clubList = ''] = line.split('|');
     const clubIds = clubList.split(',').map(s => s.trim()).filter(Boolean);
     clubIds.filter(c => !clubs.has(c)).forEach(c => errors.push(`Club desconocido "${c}" en ${name}`));
     // Solo se fusiona si comparten algún club: evita mezclar a dos futbolistas que se llaman igual
+    // Primero quien se llama así; un alias solo si nadie se llama así ("Ronaldinho" no es Ronaldo Nazário)
     const existing = (byName.get(normalize(name)) || [])
-      .filter(p => clubIds.some(c => p.clubs.has(c)))
-      .sort((a, b) => b.fame - a.fame)[0];
+      .filter(({ p }) => clubIds.some(c => p.clubs.has(c)))
+      .sort((a, b) => b.byLabel - a.byLabel || b.p.fame - a.p.fame)[0]?.p;
     if (existing) {
       existing.name = name;
       existing.aliases.push(...aliases.split(';').filter(Boolean));
@@ -124,12 +150,12 @@ function load() {
     } else {
       const id = normalize(name).replace(/ /g, '_');
       if (players.has(id)) errors.push(`Futbolista duplicado: ${name}`);
-      players.set(id, { id, name, aliases: aliases.split(';').filter(Boolean), clubs: new Set(clubIds), fame: 1e9, source: 'curada' });
+      players.set(id, { id, name, aliases: aliases.split(';').filter(Boolean), clubs: idList(clubIds), fame: 1e9, source: 'curada' });
     }
   }
 
-  const clubPlayers = new Map([...clubs.keys()].map(id => [id, new Set()]));
-  for (const p of players.values()) p.clubs.forEach(c => clubPlayers.get(c)?.add(p.id));
+  const clubPlayers = new Map([...clubs.keys()].map(id => [id, new IdList()]));
+  for (const p of players.values()) p.clubs.forEach(c => clubPlayers.get(c)?.push(p.id)); // ids únicos: push directo
   for (const c of clubs.values()) c.fame = clubPlayers.get(c.id).size;
 
   // Alias automáticos para clubes: cada palabra del nombre que solo aparece en un club ("Brighton", "Sassuolo")
@@ -140,28 +166,27 @@ function load() {
 
   const playerIndex = buildIndex([...players.values()], false);
   const clubIndex = buildIndex([...clubs.values()], true);
+  // Los alias de futbolistas ya están en el índice: no hace falta guardarlos dos veces (memoria del servidor)
+  for (const p of players.values()) p.aliases = null;
   const byFame = (a, b) => b.fame - a.fame;
 
   // Futbolistas conocidos con los que un bot puede empezar una cadena
   const famous = [...players.values()].filter(p => p.fame >= 1e9);
 
-  // Sugerencias mientras se escribe: no filtra por la cadena (no da pistas), solo por lo que se ha tecleado
-  const suggestList = (entries, isClub) => entries.map(e => ({ e, keys: [e.name, ...e.aliases].map(n => normalize(n, isClub)).filter(Boolean) }));
-  const lists = { player: suggestList([...players.values()], false), club: suggestList([...clubs.values()], true) };
+  // Sugerencias mientras se escribe: no filtra por la cadena (no da pistas), solo por lo que se ha tecleado.
+  // Recorre las claves del índice (nombres, alias y apellidos ya normalizados).
   function suggest(type, text, limit = 5) {
     const isClub = type === 'club';
     const q = normalize(text, isClub);
     if (q.length < 2) return [];
-    const hits = [];
-    for (const { e, keys } of lists[isClub ? 'club' : 'player']) {
-      let score = -1;
-      keys.forEach(k => {
-        // Exacto primero; después cualquier palabra que empiece igual, ordenado por fama ("ibra" → Ibrahimović)
-        const sc = k === q ? 2 : (k.startsWith(q) || k.includes(' ' + q)) ? 1 : -1;
-        if (sc > score) score = sc;
-      });
-      if (score >= 0) hits.push({ name: e.name, score, fame: e.fame || 0 });
+    const [index, entries] = isClub ? [clubIndex, clubs] : [playerIndex, players];
+    const score = new Map(); // id -> 2 exacto, 1 alguna palabra empieza igual ("ibra" → Ibrahimović)
+    for (const [k, ids] of index) {
+      const sc = k === q ? 2 : (k.startsWith(q) || k.includes(' ' + q)) ? 1 : -1;
+      if (sc < 0) continue;
+      for (const id of ids) if ((score.get(id) ?? -1) < sc) score.set(id, sc);
     }
+    const hits = [...score].map(([id, sc]) => ({ name: entries.get(id).name, score: sc, fame: entries.get(id).fame || 0 }));
     hits.sort((a, b) => b.score - a.score || b.fame - a.fame);
     const out = [];
     for (const h of hits) { if (!out.includes(h.name)) out.push(h.name); if (out.length >= limit) break; }

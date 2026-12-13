@@ -130,7 +130,15 @@ class Room {
     }
     if (!options.length) return null;
     options.sort((a, b) => b.fame - a.fame);
-    const top = options.slice(0, pool);
+    // Con la base de datos de Wikidata hay miles de desconocidos: el bot solo dice futbolistas con
+    // artículo en bastantes Wikipedias y clubes entre los más grandes del futbolista
+    let top;
+    if (g.expect === 'club') top = options.slice(0, Math.max(1, Math.round(pool / 15)));
+    else {
+      const minFame = pool >= 120 ? 10 : pool >= 40 ? 25 : 50;
+      top = options.slice(0, pool).filter(p => p.fame >= minFame);
+      if (!top.length) top = options.slice(0, 2);
+    }
     return top[Math.floor(Math.random() * top.length)];
   }
 

@@ -18,22 +18,22 @@ Para probar con amigos en la misma wifi, abrid `http://IP-de-tu-ordenador:3000`.
 - **public/**: interfaz web móvil (HTML/CSS/JS sin frameworks).
 
 ## De dónde salen los datos
-1. **Transfermarkt** (`data/tm_players.txt`, `data/tm_clubs.txt`): unos 29.000 futbolistas y 1.200 clubes, generados del dataset público
-   [transfermarkt-datasets](https://github.com/dcaribou/transfermarkt-datasets) (licencia CC0). Solo se usan las **apariciones en partidos
-   oficiales de club** (sin selecciones), así que cumple el criterio "al menos un partido oficial con el primer equipo".
-   Limitación: cubre de 2012 a julio de 2026 y sobre todo ligas y copas europeas y competiciones UEFA.
-2. **Lista curada** (`data/players.txt`, `data/clubs.txt`): unos 333 futbolistas famosos (desde los 90) con su trayectoria completa, para cubrir
-   leyendas y etapas anteriores a 2012 o en ligas no cubiertas (Sudamérica, MLS, Arabia...). Se fusiona con Transfermarkt por nombre.
+1. **Wikidata** (`data/wd_players.txt`, `data/wd_clubs.txt`, licencia CC0): unos 154.000 futbolistas y 11.800 clubes de todas
+   las épocas y países, generados por `scripts/import-wikidata.js`. Un futbolista vale para un club si Wikidata lo tiene como
+   miembro del equipo (propiedad P54) y no consta que jugara 0 partidos. Filiales, canteras, selecciones y equipos femeninos
+   se excluyen. La **fama** es el número de Wikipedias con artículo del futbolista; se descartan los que tienen menos de 3
+   (casi nadie los conoce y no caben en la memoria del servidor gratuito).
+2. **Lista curada** (`data/players.txt`, `data/clubs.txt`): unos 350 futbolistas famosos con apodos en español y clubes que falten
+   en Wikidata. Se fusiona con Wikidata por nombre si comparten algún club. Los clubes curados enlazan con Wikidata por su id (Q...).
 
-Para regenerar los datos de Transfermarkt:
+Para regenerar los datos de Wikidata (unos 40 minutos; si se corta, al relanzarlo continúa):
 ```bash
-mkdir tmdata && cd tmdata
-for f in players appearances games competitions; do curl -LO https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/$f.csv.gz; done
-cd .. && node scripts/import-transfermarkt.js tmdata && npm test
+node scripts/import-wikidata.js && npm test
 ```
+La descarga se guarda en `wikidata-cache/` (borrarla para bajar datos nuevos).
 
 ## Ampliar la lista curada
-`data/clubs.txt`: `id|Nombre|alias;alias|id_transfermarkt`
+`data/clubs.txt`: `id|Nombre|alias;alias|id de Wikidata (Q...)`
 `data/players.txt`: `Nombre|alias;alias|club1,club2`
 Ejecuta `npm test` después de editar: avisa si un club no existe.
 

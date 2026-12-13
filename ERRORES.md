@@ -28,10 +28,10 @@ Estado: ✅ corregido · ⏳ pendiente · 💬 a decidir con Jordi
 | A | Tras una eliminación la cadena sigue desde la última respuesta (decisión de Jordi). Solo se reinicia si ya no queda ninguna respuesta posible. | ✅ |
 | B | Solo los futbolistas no se pueden repetir; los clubes sí (decisión de Jordi). Como dice el ejemplo de las reglas ("otro club"), no vale repetir el club del que viene el futbolista. | ✅ |
 | C | Un nombre no reconocido no elimina: puedes reintentar en tus 10 s (decisión de Jordi). | ✅ |
-| D | Los bots a veces dicen futbolistas muy desconocidos de clubes pequeños. | ⏳ |
+| D | Los bots a veces dicen futbolistas muy desconocidos de clubes pequeños. | ✅ 13-dic: solo dicen futbolistas con artículo en bastantes Wikipedias |
 | E | Avisos de seguridad de npm en 3 librerías. Revisar antes de publicar. | ⏳ |
 | F | Datos (informe legal, aprobado por Jordi): la "fama" ya no usa las valoraciones de mercado de Transfermarkt, solo el número de partidos. | ✅ |
-| G | Antes de poner anuncios: sustituir los datos de Transfermarkt por Wikidata (CC0) + lista curada y dejar de citar Transfermarkt como fuente. Wikidata está bloqueado en mi entorno: habrá que descargarlo desde el PC de Jordi. | ⏳ |
+| G | Antes de poner anuncios: sustituir los datos de Transfermarkt por Wikidata (CC0) + lista curada y dejar de citar Transfermarkt como fuente. | ✅ 13-dic (ver Ronda datos) |
 | H | Posible cambio de nombre del juego (choca con una marca). No tocar nombres hasta que se elija uno. | ⏳ |
 
 ## Ronda 2 (10-dic-2026)
@@ -52,3 +52,10 @@ Estado: ✅ corregido · ⏳ pendiente · 💬 a decidir con Jordi
 13. ✅ Con el teclado abierto en el móvil, la caja de respuesta y las sugerencias quedaban tapadas (solo se veía el temporizador). Ahora, cuando el teclado encoge la pantalla, la partida pasa a un modo compacto: temporizador pequeño al lado de la pregunta, sugerencias y caja justo debajo. Probado en 320, 390 y 412 px de ancho; sin desbordes horizontales en ninguna pantalla.
 14. ✅ (Jordi) Si el futbolista solo ha jugado en el club del que viene (ej.: Real Madrid > Asensio... si solo hubiera jugado en el Madrid), el siguiente no tenía ningún club posible. Ahora el club se pone solo en la cadena ("Auto") y al siguiente le toca decir otro futbolista de ese club. Test: test/oneclub-check.js.
 15. ✅ (Jordi, 11-dic) En la partida no había forma de volver al menú: si te eliminaban tenías que ver la partida entera. Ahora hay un botón "Salir" arriba en la partida. Si sigues vivo, pide un segundo toque ("¿Seguro? Quedarás eliminado") y los demás ven que has abandonado; si ya estás eliminado, sale al momento.
+
+## Ronda datos: Wikidata (13-dic)
+16. ✅ Datos de Transfermarkt sustituidos por Wikidata (CC0): de 29.000 a 154.000 futbolistas y de 1.200 a 11.800 clubes, de todas las épocas y continentes. La lista curada se mantiene para apodos y correcciones.
+17. ✅ Fama = número de Wikipedias con artículo del futbolista (sugerencias y bots priorizan a los famosos).
+18. ✅ Filtros contra errores de Wikidata: fuera filiales (Barça C, Bilbao Athletic...), canteras y selecciones; alias que son el nombre de otro club o futbolista más conocido (había "Real Madrid" como alias de Barracas Central).
+19. ✅ Memoria: el servidor gratuito tiene 512 MB; con estos datos usa unos 300 MB.
+20. 💬 De los futbolistas con 200+ partidos en Transfermarkt, el 98 % se reconoce. Faltan algunos con el nombre escrito de otra forma o sin artículo en 3 Wikipedias.

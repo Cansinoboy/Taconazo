@@ -1,232 +1,232 @@
-# id|Nombre visible|alias;alias|id de Transfermarkt (opcional)
-barcelona|FC Barcelona|barça;barca;barcelona|131
-realmadrid|Real Madrid|madrid;real|418
-atletico|Atlético de Madrid|atleti;atletico;atletico madrid;madrid|13
-sevilla|Sevilla FC|sevilla|368
-valencia|Valencia CF|valencia|1049
-villarreal|Villarreal CF|villarreal;submarino amarillo|1050
-betis|Real Betis|betis|150
-athletic|Athletic Club|athletic bilbao;bilbao;athletic|621
-realsociedad|Real Sociedad|real sociedad;erreala|681
-celta|Celta de Vigo|celta|940
-deportivo|Deportivo de La Coruña|depor;deportivo|897
-espanyol|RCD Espanyol|espanyol|714
-zaragoza|Real Zaragoza|zaragoza|142
-mallorca|RCD Mallorca|mallorca|237
-malaga|Málaga CF|malaga|1084
-sportinggijon|Sporting de Gijón|sporting gijon;sporting|2448
-rayo|Rayo Vallecano|rayo|367
-osasuna|CA Osasuna|osasuna|331
-albacete|Albacete Balompié|albacete|1532
-valladolid|Real Valladolid|valladolid|366
-levante|Levante UD|levante|3368
-lasPalmas|UD Las Palmas|las palmas|472
-oviedo|Real Oviedo|oviedo|2497
-recreativo|Recreativo de Huelva|recre;recreativo
-eibar|SD Eibar|eibar|1533
-manutd|Manchester United|man united;man utd;united|985
-mancity|Manchester City|man city;city|281
-liverpool|Liverpool FC|liverpool|31
-chelsea|Chelsea FC|chelsea|631
-arsenal|Arsenal FC|arsenal|11
-tottenham|Tottenham Hotspur|spurs;tottenham|148
-everton|Everton FC|everton|29
-newcastle|Newcastle United|newcastle|762
-astonvilla|Aston Villa|villa|405
-westham|West Ham United|west ham|379
-leeds|Leeds United|leeds|399
-southampton|Southampton FC|southampton|180
-leicester|Leicester City|leicester|1003
-stoke|Stoke City|stoke|512
-swansea|Swansea City|swansea|2288
-westbrom|West Bromwich Albion|west brom|984
-wolves|Wolverhampton Wanderers|wolves;wolverhampton|543
-forest|Nottingham Forest|nottingham;forest|703
-derby|Derby County|derby|22
-bolton|Bolton Wanderers|bolton|355
-birmingham|Birmingham City|birmingham|337
-norwich|Norwich City|norwich|1123
-millwall|Millwall FC|millwall|1028
-juventus|Juventus|juve|506
-milan|AC Milan|milan|5
-inter|Inter de Milán|inter;internazionale;inter milan|46
-roma|AS Roma|roma|12
-lazio|SS Lazio|lazio|398
-napoli|SSC Napoli|napoles;napoli|6195
-fiorentina|ACF Fiorentina|fiorentina|430
-parma|Parma Calcio|parma|130
-sampdoria|UC Sampdoria|sampdoria|1038
-atalanta|Atalanta BC|atalanta|800
-torino|Torino FC|torino|416
-udinese|Udinese Calcio|udinese|410
-palermo|US Palermo|palermo|458
-brescia|Brescia Calcio|brescia|19
-genoa|Genoa CFC|genoa|252
-como|Como 1907|como|1047
-piacenza|Piacenza Calcio|piacenza
-bayern|Bayern de Múnich|bayern;bayern munich;bayern munchen;munich|27
-dortmund|Borussia Dortmund|dortmund;bvb|16
-leverkusen|Bayer Leverkusen|leverkusen|15
-schalke|Schalke 04|schalke|33
-wolfsburg|VfL Wolfsburg|wolfsburg|82
-leipzig|RB Leipzig|leipzig|23826
-werder|Werder Bremen|werder;bremen|86
-hamburgo|Hamburgo SV|hamburgo;hamburger sv;hsv|41
-stuttgart|VfB Stuttgart|stuttgart|79
-kaiserslautern|Kaiserslautern|kaiserslautern|2
-gladbach|Borussia Mönchengladbach|gladbach;monchengladbach|18
-hoffenheim|TSG Hoffenheim|hoffenheim|533
-psg|Paris Saint-Germain|psg;paris;paris sg|583
-marseille|Olympique de Marsella|marsella;marseille;om|244
-lyon|Olympique de Lyon|lyon|1041
-monaco|AS Monaco|monaco|162
-lille|Lille OSC|lille|1082
-bordeaux|Girondins de Burdeos|burdeos;bordeaux|40
-rennes|Stade Rennais|rennes|273
-nice|OGC Niza|niza;nice|417
-nantes|FC Nantes|nantes|995
-metz|FC Metz|metz|347
-ajax|Ajax de Ámsterdam|ajax|610
-psv|PSV Eindhoven|psv;eindhoven|383
-feyenoord|Feyenoord|feyenoord|234
-groningen|FC Groningen|groningen|202
-porto|FC Porto|porto|720
-benfica|SL Benfica|benfica|294
-sporting|Sporting de Lisboa|sporting cp;sporting lisboa;sporting|336
-anderlecht|RSC Anderlecht|anderlecht|58
-genk|KRC Genk|genk|1184
-celtic|Celtic FC|celtic|371
-galatasaray|Galatasaray|galatasaray;gala|141
-fenerbahce|Fenerbahçe|fenerbahce;fener|36
-besiktas|Beşiktaş|besiktas|114
-olympiacos|Olympiacos|olympiakos;olympiacos|683
-dinamozagreb|Dinamo de Zagreb|dinamo zagreb|419
-salzburg|Red Bull Salzburgo|salzburgo;salzburg;red bull salzburg|409
-basel|FC Basilea|basilea;basel|26
-dynamokyiv|Dinamo de Kiev|dinamo kiev;dynamo kyiv;dynamo kiev|338
-boca|Boca Juniors|boca|189
-river|River Plate|river|209
-independiente|Independiente|independiente|1234
-newells|Newell's Old Boys|newells|1286
-velez|Vélez Sarsfield|velez|1029
-racing|Racing Club|racing|1444
-sanlorenzo|San Lorenzo|san lorenzo|1775
-argentinos|Argentinos Juniors|argentinos|1030
-banfield|Banfield|banfield|830
-penarol|Peñarol|penarol
-nacional|Nacional de Montevideo|nacional;club nacional
-santos|Santos FC|santos|221
-flamengo|Flamengo|flamengo;mengao|614
-saopaulo|São Paulo FC|sao paulo|585
-gremio|Grêmio|gremio|210
-corinthians|Corinthians|corinthians|199
-palmeiras|Palmeiras|palmeiras|1023
-cruzeiro|Cruzeiro|cruzeiro|609
-fluminense|Fluminense|fluminense;flu|2462
-internacional|Internacional de Porto Alegre|internacional|6600
-vasco|Vasco da Gama|vasco|978
-botafogo|Botafogo|botafogo|537
-atleticomg|Atlético Mineiro|atletico mineiro;galo|330
-colocolo|Colo-Colo|colo colo
-america|Club América|america
-pumas|Pumas UNAM|pumas;unam|7633
-atlas|Atlas FC|atlas
-chivas|Chivas de Guadalajara|chivas;guadalajara
-leon|Club León|leon|4941
-monterrey|CF Monterrey|monterrey;rayados|2407
-tigres|Tigres UANL|tigres|7055
-intermiami|Inter Miami|inter miami;miami|69261
-lagalaxy|LA Galaxy|galaxy;los angeles galaxy|1061
-lafc|Los Angeles FC|lafc
-nycfc|New York City FC|nycfc;new york city|40058
-nyredbulls|New York Red Bulls|red bulls;ny red bulls
-alnassr|Al-Nassr|al nassr;nassr|18544
-alhilal|Al-Hilal|al hilal;hilal|1114
-alittihad|Al-Ittihad|al ittihad;ittihad|8023
-alahli|Al-Ahli (Arabia Saudí)|al ahli|18487
-alsadd|Al-Sadd|al sadd|656
-vissel|Vissel Kobe|vissel;kobe|3958
-blackburn|Blackburn Rovers|blackburn|164
-crystalpalace|Crystal Palace|palace|873
-fulham|Fulham FC|fulham|931
-portsmouth|Portsmouth FC|portsmouth|1020
-sunderland|Sunderland AFC|sunderland|289
-middlesbrough|Middlesbrough FC|middlesbrough;boro|641
-charlton|Charlton Athletic|charlton|358
-cardiff|Cardiff City|cardiff|603
-burnley|Burnley FC|burnley|1132
-qpr|Queens Park Rangers|qpr|1039
-hull|Hull City|hull|3008
-nottscounty|Notts County|notts county|1045
-bristolcity|Bristol City|bristol city|698
-peterborough|Peterborough United|peterborough|1072
-auxerre|AJ Auxerre|auxerre|290
-montpellier|Montpellier HSC|montpellier|969
-nimes|Nîmes Olympique|nimes|1160
-saintetienne|AS Saint-Étienne|saint etienne;st etienne|618
-strasbourg|RC Estrasburgo|estrasburgo;strasbourg|667
-toulouse|Toulouse FC|toulouse|415
-caen|SM Caen|caen|1162
-bastia|SC Bastia|bastia|595
-cannes|AS Cannes|cannes
-boavista|Boavista FC|boavista|2503
-tenerife|CD Tenerife|tenerife|648
-cadiz|Cádiz CF|cadiz|2687
-alaves|Deportivo Alavés|alaves|1108
-racingsantander|Racing de Santander|racing santander;racing|630
-hercules|Hércules CF|hercules|7971
-perugia|AC Perugia|perugia|839
-bari|AS Bari|bari|332
-cagliari|Cagliari Calcio|cagliari|1390
-bologna|Bologna FC|bologna|1025
-empoli|FC Empoli|empoli|749
-vicenza|Vicenza Calcio|vicenza|2655
-cremonese|US Cremonese|cremonese|2239
-verona|Hellas Verona|verona|276
-chievo|Chievo Verona|chievo|862
-reggiana|AC Reggiana|reggiana|5621
-venezia|Venezia FC|venezia|607
-livorno|AS Livorno|livorno|1210
-salernitana|US Salernitana|salernitana|380
-panathinaikos|Panathinaikos|panathinaikos|265
-spartapraga|Sparta de Praga|sparta praga;sparta prague|197
-cskasofia|CSKA Sofia|cska sofia|208
-partizan|Partizan de Belgrado|partizan|669
-redstar|Estrella Roja|estrella roja;red star;crvena zvezda|159
-halmstad|Halmstads BK|halmstad
-helsingborg|Helsingborgs IF|helsingborg|699
-molde|Molde FK|molde|687
-rangers|Rangers FC|rangers;glasgow rangers|124
-brondby|Brøndby IF|brondby|206
-az|AZ Alkmaar|az;alkmaar|1090
-vitesse|Vitesse|vitesse|499
-fortunasittard|Fortuna Sittard|fortuna sittard|385
-eintracht|Eintracht Fráncfort|eintracht;eintracht frankfurt;frankfurt|24
-estudiantes|Estudiantes de La Plata|estudiantes
-rosariocentral|Rosario Central|rosario central
-danubio|Danubio FC|danubio
-uchile|Universidad de Chile|u de chile;la u
-clubbrugge|Club Brujas|brujas;club brugge;brugge|2282
-brighton|Brighton & Hove Albion|brighton|1237
-sassuolo|US Sassuolo|sassuolo|6574
-zenit|Zenit de San Petersburgo|zenit;zenit san petersburgo|964
-shakhtar|Shakhtar Donetsk|shakhtar|660
-spartak|Spartak de Moscú|spartak moscu;spartak|232
-cskamoscu|CSKA de Moscú|cska moscu|2410
-copenhague|FC Copenhague|copenhague;fc kobenhavn|190
-youngboys|Young Boys|young boys|452
-getafe|Getafe CF|getafe|3709
-girona|Girona FC|girona|12321
-granada|Granada CF|granada|16795
-elche|Elche CF|elche|1531
-leganes|CD Leganés|leganes|1244
-almeria|UD Almería|almeria|3302
-brentford|Brentford FC|brentford|1148
-hertha|Hertha de Berlín|hertha;hertha berlin|44
-union|Union Berlín|union berlin|89
-lens|RC Lens|lens|826
-nancy|AS Nancy|nancy
-celaya|Atlético Celaya|celaya
-honved|Honvéd|honved;budapest honved
-kashima|Kashima Antlers|kashima
-servette|Servette FC|servette
+# id|Nombre visible|alias;alias|id de Wikidata (Q..., opcional; varios separados por coma)
+barcelona|FC Barcelona|barça;barca;barcelona|Q7156
+realmadrid|Real Madrid|madrid;real|Q8682
+atletico|Atlético de Madrid|atleti;atletico;atletico madrid;madrid|Q8701
+sevilla|Sevilla FC|sevilla|Q10329
+valencia|Valencia CF|valencia|Q10333
+villarreal|Villarreal CF|villarreal;submarino amarillo|Q12297
+betis|Real Betis|betis|Q8723
+athletic|Athletic Club|athletic bilbao;bilbao;athletic|Q8687
+realsociedad|Real Sociedad|real sociedad;erreala|Q10315
+celta|Celta de Vigo|celta|Q8749
+deportivo|Deportivo de La Coruña|depor;deportivo|Q8760
+espanyol|RCD Espanyol|espanyol|Q8780
+zaragoza|Real Zaragoza|zaragoza|Q10308
+mallorca|RCD Mallorca|mallorca|Q8835
+malaga|Málaga CF|malaga|Q8857
+sportinggijon|Sporting de Gijón|sporting gijon;sporting|Q12278
+rayo|Rayo Vallecano|rayo|Q10300
+osasuna|CA Osasuna|osasuna|Q10286
+albacete|Albacete Balompié|albacete|Q576285
+valladolid|Real Valladolid|valladolid|Q10319
+levante|Levante UD|levante|Q8823
+lasPalmas|UD Las Palmas|las palmas|Q11979
+oviedo|Real Oviedo|oviedo|Q271574
+recreativo|Recreativo de Huelva|recre;recreativo|Q12249
+eibar|SD Eibar|eibar|Q770740
+manutd|Manchester United|man united;man utd;united|Q18656
+mancity|Manchester City|man city;city|Q50602
+liverpool|Liverpool FC|liverpool|Q1130849
+chelsea|Chelsea FC|chelsea|Q9616
+arsenal|Arsenal FC|arsenal|Q9617
+tottenham|Tottenham Hotspur|spurs;tottenham|Q18741
+everton|Everton FC|everton|Q5794
+newcastle|Newcastle United|newcastle|Q18716
+astonvilla|Aston Villa|villa|Q18711
+westham|West Ham United|west ham|Q18747
+leeds|Leeds United|leeds|Q1128631
+southampton|Southampton FC|southampton|Q18732
+leicester|Leicester City|leicester|Q19481
+stoke|Stoke City|stoke|Q18736
+swansea|Swansea City|swansea|Q18659
+westbrom|West Bromwich Albion|west brom|Q18744
+wolves|Wolverhampton Wanderers|wolves;wolverhampton|Q19500
+forest|Nottingham Forest|nottingham;forest|Q19490
+derby|Derby County|derby|Q19470
+bolton|Bolton Wanderers|bolton|Q19451
+birmingham|Birmingham City|birmingham|Q19444
+norwich|Norwich City|norwich|Q18721
+millwall|Millwall FC|millwall|Q19487
+juventus|Juventus|juve|Q1422
+milan|AC Milan|milan|Q1543
+inter|Inter de Milán|inter;internazionale;inter milan|Q631
+roma|AS Roma|roma|Q2739
+lazio|SS Lazio|lazio|Q2609
+napoli|SSC Napoli|napoles;napoli|Q2641
+fiorentina|ACF Fiorentina|fiorentina|Q2052
+parma|Parma Calcio|parma|Q2693
+sampdoria|UC Sampdoria|sampdoria|Q1457
+atalanta|Atalanta BC|atalanta|Q1886
+torino|Torino FC|torino|Q2768
+udinese|Udinese Calcio|udinese|Q2798
+palermo|US Palermo|palermo|Q2674
+brescia|Brescia Calcio|brescia|Q6651
+genoa|Genoa CFC|genoa|Q2074
+como|Como 1907|como|Q1120838
+piacenza|Piacenza Calcio|piacenza|Q459794
+bayern|Bayern de Múnich|bayern;bayern munich;bayern munchen;munich|Q15789
+dortmund|Borussia Dortmund|dortmund;bvb|Q41420
+leverkusen|Bayer Leverkusen|leverkusen|Q104761
+schalke|Schalke 04|schalke|Q32494
+wolfsburg|VfL Wolfsburg|wolfsburg|Q101859
+leipzig|RB Leipzig|leipzig|Q702455
+werder|Werder Bremen|werder;bremen|Q51976
+hamburgo|Hamburgo SV|hamburgo;hamburger sv;hsv|Q51974
+stuttgart|VfB Stuttgart|stuttgart|Q4512
+kaiserslautern|Kaiserslautern|kaiserslautern|Q8466
+gladbach|Borussia Mönchengladbach|gladbach;monchengladbach|Q101959
+hoffenheim|TSG Hoffenheim|hoffenheim|Q22707
+psg|Paris Saint-Germain|psg;paris;paris sg|Q483020
+marseille|Olympique de Marsella|marsella;marseille;om|Q132885
+lyon|Olympique de Lyon|lyon|Q704
+monaco|AS Monaco|monaco|Q180305
+lille|Lille OSC|lille|Q19516
+bordeaux|Girondins de Burdeos|burdeos;bordeaux|Q172476
+rennes|Stade Rennais|rennes|Q19509
+nice|OGC Niza|niza;nice|Q185163
+nantes|FC Nantes|nantes|Q192071
+metz|FC Metz|metz|Q221525
+ajax|Ajax de Ámsterdam|ajax|Q81888
+psv|PSV Eindhoven|psv;eindhoven|Q11938
+feyenoord|Feyenoord|feyenoord|Q134241
+groningen|FC Groningen|groningen|Q24711
+porto|FC Porto|porto|Q128446
+benfica|SL Benfica|benfica|Q131499
+sporting|Sporting de Lisboa|sporting cp;sporting lisboa;sporting|Q75729
+anderlecht|RSC Anderlecht|anderlecht|Q187528
+genk|KRC Genk|genk|Q216032
+celtic|Celtic FC|celtic|Q19593
+galatasaray|Galatasaray|galatasaray;gala|Q495299
+fenerbahce|Fenerbahçe|fenerbahce;fener|Q6601875
+besiktas|Beşiktaş|besiktas|Q172567
+olympiacos|Olympiacos|olympiakos;olympiacos|Q19628
+dinamozagreb|Dinamo de Zagreb|dinamo zagreb|Q172803
+salzburg|Red Bull Salzburgo|salzburgo;salzburg;red bull salzburg|Q994811
+basel|FC Basilea|basilea;basel|Q189671
+dynamokyiv|Dinamo de Kiev|dinamo kiev;dynamo kyiv;dynamo kiev|Q179075
+boca|Boca Juniors|boca|Q170703
+river|River Plate|river|Q15799
+independiente|Independiente|independiente|Q214978
+newells|Newell's Old Boys|newells|Q221882
+velez|Vélez Sarsfield|velez|Q215163
+racing|Racing Club|racing|Q276533
+sanlorenzo|San Lorenzo|san lorenzo|Q218282
+argentinos|Argentinos Juniors|argentinos|Q220621
+banfield|Banfield|banfield|Q692646
+penarol|Peñarol|penarol|Q16320
+nacional|Nacional de Montevideo|nacional;club nacional|Q499616
+santos|Santos FC|santos|Q80955
+flamengo|Flamengo|flamengo;mengao|Q17479
+saopaulo|São Paulo FC|sao paulo|Q38568
+gremio|Grêmio|gremio|Q221695
+corinthians|Corinthians|corinthians|Q35933
+palmeiras|Palmeiras|palmeiras|Q80964
+cruzeiro|Cruzeiro|cruzeiro|Q188277
+fluminense|Fluminense|fluminense;flu|Q80987
+internacional|Internacional de Porto Alegre|internacional|Q80845
+vasco|Vasco da Gama|vasco|Q5014111
+botafogo|Botafogo|botafogo|Q80958
+atleticomg|Atlético Mineiro|atletico mineiro;galo|Q270995
+colocolo|Colo-Colo|colo colo|Q207373
+america|Club América|america|Q459090
+pumas|Pumas UNAM|pumas;unam|Q1143000
+atlas|Atlas FC|atlas|Q1023532
+chivas|Chivas de Guadalajara|chivas;guadalajara|Q503321
+leon|Club León|leon|Q633223
+monterrey|CF Monterrey|monterrey;rayados|Q768253
+tigres|Tigres UANL|tigres|Q849823
+intermiami|Inter Miami|inter miami;miami|Q16844931
+lagalaxy|LA Galaxy|galaxy;los angeles galaxy|Q204357
+lafc|Los Angeles FC|lafc|Q18380286
+nycfc|New York City FC|nycfc;new york city|Q13361030
+nyredbulls|New York Red Bulls|red bulls;ny red bulls|Q204220
+alnassr|Al-Nassr|al nassr;nassr|Q482764
+alhilal|Al-Hilal|al hilal;hilal|Q73965
+alittihad|Al-Ittihad|al ittihad;ittihad|Q309480
+alahli|Al-Ahli (Arabia Saudí)|al ahli|Q44441
+alsadd|Al-Sadd|al sadd|Q283545
+vissel|Vissel Kobe|vissel;kobe|Q844271
+blackburn|Blackburn Rovers|blackburn|Q19446
+crystalpalace|Crystal Palace|palace|Q19467
+fulham|Fulham FC|fulham|Q18708
+portsmouth|Portsmouth FC|portsmouth|Q19604
+sunderland|Sunderland AFC|sunderland|Q18739
+middlesbrough|Middlesbrough FC|middlesbrough;boro|Q18661
+charlton|Charlton Athletic|charlton|Q19462
+cardiff|Cardiff City|cardiff|Q18662
+burnley|Burnley FC|burnley|Q19458
+qpr|Queens Park Rangers|qpr|Q18723
+hull|Hull City|hull|Q19477
+nottscounty|Notts County|notts county|Q19598
+bristolcity|Bristol City|bristol city|Q19456
+peterborough|Peterborough United|peterborough|Q19495
+auxerre|AJ Auxerre|auxerre|Q182876
+montpellier|Montpellier HSC|montpellier|Q19513
+nimes|Nîmes Olympique|nimes|Q730809
+saintetienne|AS Saint-Étienne|saint etienne;st etienne|Q19521
+strasbourg|RC Estrasburgo|estrasburgo;strasbourg|Q126334
+toulouse|Toulouse FC|toulouse|Q19518
+caen|SM Caen|caen|Q193377
+bastia|SC Bastia|bastia|Q208399
+cannes|AS Cannes|cannes|Q298267
+boavista|Boavista FC|boavista|Q219703
+tenerife|CD Tenerife|tenerife|Q216661
+cadiz|Cádiz CF|cadiz|Q460448
+alaves|Deportivo Alavés|alaves|Q223620
+racingsantander|Racing de Santander|racing santander;racing|Q12236
+hercules|Hércules CF|hercules|Q11963
+perugia|AC Perugia|perugia|Q16344
+bari|AS Bari|bari|Q6641
+cagliari|Cagliari Calcio|cagliari|Q1900
+bologna|Bologna FC|bologna|Q1893
+empoli|FC Empoli|empoli|Q6703
+vicenza|Vicenza Calcio|vicenza|Q8643
+cremonese|US Cremonese|cremonese|Q759482
+verona|Hellas Verona|verona|Q8639
+chievo|Chievo Verona|chievo|Q2037
+reggiana|AC Reggiana|reggiana|Q289707
+venezia|Venezia FC|venezia|Q501245
+livorno|AS Livorno|livorno|Q6767
+salernitana|US Salernitana|salernitana|Q847587
+panathinaikos|Panathinaikos|panathinaikos|Q4122219
+spartapraga|Sparta de Praga|sparta praga;sparta prague|Q193481
+cskasofia|CSKA Sofia|cska sofia|Q136433
+partizan|Partizan de Belgrado|partizan|Q188656
+redstar|Estrella Roja|estrella roja;red star;crvena zvezda|Q173009
+halmstad|Halmstads BK|halmstad|Q584858
+helsingborg|Helsingborgs IF|helsingborg|Q207503
+molde|Molde FK|molde|Q208552
+rangers|Rangers FC|rangers;glasgow rangers|Q19597
+brondby|Brøndby IF|brondby|Q211906
+az|AZ Alkmaar|az;alkmaar|Q191264
+vitesse|Vitesse|vitesse|Q219233
+fortunasittard|Fortuna Sittard|fortuna sittard|Q854167
+eintracht|Eintracht Fráncfort|eintracht;eintracht frankfurt;frankfurt|Q38245
+estudiantes|Estudiantes de La Plata|estudiantes|Q214940
+rosariocentral|Rosario Central|rosario central|Q318307
+danubio|Danubio FC|danubio|Q584316
+uchile|Universidad de Chile|u de chile;la u|Q737753
+clubbrugge|Club Brujas|brujas;club brugge;brugge|Q190916
+brighton|Brighton & Hove Albion|brighton|Q19453
+sassuolo|US Sassuolo|sassuolo|Q8603
+zenit|Zenit de San Petersburgo|zenit;zenit san petersburgo|Q29108
+shakhtar|Shakhtar Donetsk|shakhtar|Q172969
+spartak|Spartak de Moscú|spartak moscu;spartak|Q29112
+cskamoscu|CSKA de Moscú|cska moscu|Q176371
+copenhague|FC Copenhague|copenhague;fc kobenhavn|Q188430
+youngboys|Young Boys|young boys|Q190526
+getafe|Getafe CF|getafe|Q8806
+girona|Girona FC|girona|Q11945
+granada|Granada CF|granada|Q8812
+elche|Elche CF|elche|Q10512
+leganes|CD Leganés|leganes|Q856119
+almeria|UD Almería|almeria|Q10407
+brentford|Brentford FC|brentford|Q19571
+hertha|Hertha de Berlín|hertha;hertha berlin|Q102720
+union|Union Berlín|union berlin|Q141971
+lens|RC Lens|lens|Q191843
+nancy|AS Nancy|nancy|Q19523
+celaya|Atlético Celaya|celaya|Q1052781
+honved|Honvéd|honved;budapest honved|Q275612
+kashima|Kashima Antlers|kashima|Q16932
+servette|Servette FC|servette|Q219235

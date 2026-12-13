@@ -2,3 +2,4 @@ node_modules/
 tmdata/
 .env
 *.log
+wikidata-cache/
